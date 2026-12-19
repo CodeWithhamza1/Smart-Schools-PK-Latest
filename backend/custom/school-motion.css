@@ -1,0 +1,54 @@
+/* Light, optional motion for the existing school interface. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes school-surface-in {
+    from { opacity: .82; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes school-dialog-in {
+    from { opacity: .85; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  body.school-ui .content-wrapper > .content-header,
+  body.school-ui .content-wrapper > .content > .row > [class*="col-"] > .box,
+  body.school-ui .content-wrapper > .content > .row > [class*="col-"] > .nav-tabs-custom,
+  body.school-ui .school-dashboard .dashboard-metric > .small-box,
+  body.school-ui .school-dashboard .dashboard-overviews .box {
+    animation: school-surface-in 200ms ease-out;
+  }
+  body.school-ui .modal.in .modal-content,
+  body.school-ui .ss-ai-widget.open {
+    animation: school-dialog-in 180ms ease-out;
+  }
+  body.school-ui .btn,
+  body.school-ui .dt-buttons .dt-button,
+  body.school-ui .main-sidebar a,
+  body.school-ui .main-header .navbar a,
+  body.school-ui .reportlists > li > a,
+  body.school-ui .nav-tabs-custom > .nav-tabs > li > a,
+  body.school-ui .school-dashboard .quicklinks-grid a.quicklink-card,
+  body.school-ui .school-dashboard .small-box > .small-box-footer,
+  body.school-ui .dropify-wrapper,
+  body.school-ui .form-control,
+  body.school-ui .select2-selection {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  body.school-ui .content-wrapper .table-hover > tbody > tr > td {
+    transition: background-color 150ms ease;
+  }
+  body.school-ui .content-wrapper .table-hover > tbody > tr:hover > td {
+    background-color: #f0f6f2;
+  }
+  body.school-ui .school-dashboard .small-box,
+  body.school-ui .school-dashboard .dashboard-chart-card {
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  body.school-ui .school-dashboard .small-box:hover,
+  body.school-ui .school-dashboard .dashboard-chart-card:hover {
+    border-color: #b9ccc0;
+    box-shadow: 0 3px 12px rgba(25,45,30,.07) !important;
+  }
+  body.school-ui .btn:not(:disabled):not(.disabled):active {
+    transition-duration: 60ms;
+    filter: brightness(.95);
+  }
+}

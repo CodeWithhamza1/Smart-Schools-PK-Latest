@@ -705,8 +705,8 @@
 
 <script>
 
-    document.getElementById("printModal").style.display = "block";
-    document.getElementById("btnExportModal").style.display = "block";
+    $("#printModal").css("display", "block");
+    $("#btnExportModal").css("display", "block");
 
     function printDivModal() {
 
@@ -714,8 +714,8 @@
         $("#visibleModal").removeClass("hide");
         $(".pull-right").addClass("hide");
 
-        document.getElementById("printModal").style.display = "none";
-        document.getElementById("btnExportModal").style.display = "none";
+        $("#printModal").css("display", "none");
+        $("#btnExportModal").css("display", "none");
         var divElements = document.getElementById('transfeeModal').innerHTML;
         var oldPage = document.body.innerHTML;
         document.body.innerHTML =

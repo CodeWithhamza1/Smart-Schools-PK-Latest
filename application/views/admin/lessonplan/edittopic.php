@@ -470,12 +470,12 @@
 
 
 
-    document.getElementById("print").style.display = "block";
-    document.getElementById("btnExport").style.display = "block";
+    $("#print").css("display", "block");
+    $("#btnExport").css("display", "block");
 
     function printDiv() {
-        document.getElementById("print").style.display = "none";
-        document.getElementById("btnExport").style.display = "none";
+        $("#print").css("display", "none");
+        $("#btnExport").css("display", "none");
         $("#visible").removeClass("hide");
         var divElements = document.getElementById('transfee').innerHTML;
         var oldPage = document.body.innerHTML;

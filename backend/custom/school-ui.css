@@ -23,6 +23,8 @@ body.school-ui {
     font-variant-numeric: tabular-nums;
     background: #f5f6f6;
 }
+
+
 @media screen {
 body.school-ui .content-wrapper { background: #f5f6f6; color: var(--ui-ink); font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; }
 body.school-ui .content-wrapper > .content-header { padding: 24px 24px 8px; }
@@ -143,6 +145,9 @@ body.school-ui .main-header .sidebar-session { color: #304a3c !important; font-s
 body.school-ui .logo-fallback { color: #fff; font-size: 15px; font-weight: 600; }
 body.school-ui .main-header .logo img[hidden] { display: none !important; }
 body.school-ui .main-header .logo img { box-shadow: none; border-radius: 4px; }
+body.school-ui .main-header .logo img[src*="smart-schools-pk"] { filter: brightness(0) invert(1); object-fit: contain; background: transparent; padding: 0; }
+body.school-ui .main-header .logo-lg img[src*="smart-schools-pk"] { width: 200px; max-width: 100%; height: 36px; object-fit: cover; object-position: center; }
+body.school-ui .main-header .logo-mini img[src*="smart-schools-pk"] { width: 36px; height: 36px; }
 body.school-ui .main-header .logo:hover img { transform: none; }
 body.school-ui .today-collection-pill { background: #eaf4ee; border: 1px solid #cfdfd4; border-radius: 5px; color: #215c3d; box-shadow: none; }
 body.school-ui .today-profit-pill { background: #f1f4f2; border-color: #d9e1dc; color: #43564a; box-shadow: none; }
@@ -189,17 +194,23 @@ body.school-ui .ss-ai-launcher-glow { display: none; }
  body.school-portal-ui .main-header .navbar > .col-xs-4 { display: none; }
  body.school-portal-ui .main-header .navbar > .col-xs-8 { width: 100%; padding-inline-start: 40px; }
  body.school-ui .content-wrapper .table .profile-user-img { width: 56px; max-width: 56px; height: 56px; object-fit: cover; padding: 2px; }
- body.school-admin-ui .main-header { height: 150px; max-height: 150px; }
- body.school-admin-ui .main-header > .navbar { height: 100px; max-height: 100px; }
- body.school-admin-ui.fixed .content-wrapper, body.school-admin-ui.fixed .right-side { padding-top: 150px; }
- body.school-admin-ui.fixed .main-sidebar { padding-top: 150px; }
+ /* Keep the fixed header and its content/sidebar offsets in sync. */
+ body.school-admin-ui { --mobile-header-height: 96px; }
+ body.school-admin-ui .main-header { height: var(--mobile-header-height); max-height: none; background: #fff; box-shadow: 0 1px 0 #dce3df; }
+ body.school-admin-ui .main-header .logo { display: none; }
+ body.school-admin-ui .main-header > .navbar { height: var(--mobile-header-height); max-height: none; margin: 0; box-shadow: none; }
+ body.school-admin-ui.fixed .content-wrapper, body.school-admin-ui.fixed .right-side { padding-top: var(--mobile-header-height); }
+ body.school-admin-ui.fixed .main-sidebar { padding-top: var(--mobile-header-height); }
  body.school-admin-ui .main-header .header-school-area { display: none; }
- body.school-admin-ui .main-header .header-actions-area { width: 100%; padding-inline-start: 40px; }
- body.school-admin-ui .header-actions { height: 100px; flex-wrap: wrap; gap: 4px; align-content: center; }
+ body.school-admin-ui .main-header .sidebar-toggle { inset-inline-start: 4px; top: 4px; width: 40px; height: 40px; padding: 12px; z-index: 1; }
+ body.school-admin-ui .main-header .header-actions-area { width: 100%; height: var(--mobile-header-height); padding: 6px 10px; }
+ body.school-admin-ui .header-actions { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 36px 40px; height: auto; min-height: 0; gap: 8px; align-items: center; }
  body.school-admin-ui .header-actions .navbar-form { display: none; }
- body.school-admin-ui .header-actions .today-collection-pill { flex: 1 1 100px; width: auto; margin: 0; }
- body.school-admin-ui .header-actions .navbar-custom-menu { flex: 1 0 100%; display: flex; justify-content: flex-end; height: 42px; }
- body.school-admin-ui .header-actions .headertopmenu > li > a { padding: 12px 8px; }
+ body.school-admin-ui .header-actions .today-collection-pill { grid-column: 2; grid-row: 1; width: 100%; height: 36px; margin: 0; }
+ body.school-admin-ui .header-actions .today-profit-pill { grid-column: 3; }
+ body.school-admin-ui .header-actions .navbar-custom-menu { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; justify-content: flex-end; height: 40px; min-width: 0; }
+ body.school-admin-ui .header-actions .headertopmenu { margin: 0; }
+ body.school-admin-ui .header-actions .headertopmenu > li > a { display: flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 10px 8px !important; }
 }
 /* Authentication and class chooser share the same surfaces and controls. */
 body.school-ui.school-auth { background: #f1f4f2; min-height: 100vh; }
@@ -251,6 +262,68 @@ body.school-ui .btn.school-icon-only { width: 30px; min-width: 30px; padding: 4p
 body.school-ui .btn-group > .btn { margin: 0; }
 body.school-ui .school-table-actions { white-space: nowrap; }
 body.school-ui .school-table-actions > .btn { margin-inline-end: 4px; margin-block: 2px; }
+/* Legacy live-class actions must take up space in their table cell. */
+body.school-ui .school-table-actions.pull-right { float: none !important; }
+body.school-ui .mailbox-date .start-mr-20 { position: relative; top: auto; right: auto; display: inline-flex; padding: 4px 8px !important; vertical-align: middle; }
+body.school-ui .mailbox-date .start-mr-20::after { content: none; }
+body.school-ui .btn.label-success > .label { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: transparent !important; color: inherit !important; font: inherit; }
+body.school-ui .btn.label-success { border: 1px solid #7d9185; }
+body.school-ui .btn.label-success:hover, body.school-ui .btn.label-success:focus-visible { background: #d3e8db !important; color: #174d30 !important; }
+body.school-ui .chgstatus_form { margin: 0; min-width: 112px; }
+/* Custom accounting cards share the same accessible screen palette. */
+body.school-ui .coa-summary > span:not(.badge-type), body.school-ui .coa-filter-info,
+body.school-ui .coa-report-head p, body.school-ui table.coa-tbl td.td-code,
+body.school-ui .coa-group-header > span, body.school-ui .cv-header h2 > span { color: #536169 !important; }
+body.school-ui .coa-type-header, body.school-ui .coa-modal-header { background: #17684f; }
+body.school-ui .coa-summary .badge-type.active { background: #17684f; border-color: #17684f; color: #fff; }
+body.school-ui .coa-type-header .type-badge { background: #edf5f0; color: #21643c; border-radius: 4px; }
+body.school-ui .coa-group-header { background: #edf3ef; border-color: #dce3df; }
+body.school-ui .btn-primary-coa, body.school-ui .btn-cv-add, body.school-ui .btn-post-sel { background: #17684f; color: #fff; }
+body.school-ui .btn-primary-coa:hover, body.school-ui .btn-cv-add:hover, body.school-ui .btn-post-sel:hover { background: #10513d; }
+body.school-ui .btn-post-all { border-color: #17684f; color: #17684f; }
+body.school-ui .btn-post-sel:disabled { background: #edf0ee; color: #58695e; }
+body.school-ui .btn-post-sel, body.school-ui .btn-post-all, body.school-ui .btn-clear-draft { min-height: 36px; border-radius: 5px; font-weight: 500; }
+body.school-ui .cv-badge { background: #edf5f0; color: #26523c; border-radius: 4px; }
+body.school-ui .cv-totals { background: #f2f5f3; border-color: #cdd8d1; color: #304c3b; }
+body.school-ui .cv-totals > div[style*="#27ae60"] { color: #21643c !important; }
+body.school-ui .cv-empty { color: #536169; }
+/* Keep inventory totals compact while retaining the existing form controls. */
+body.school-ui .sell-item-form .form-group .form-group { margin-bottom: 0; }
+body.school-ui .sell-item-form .box-body hr { margin: 8px 0 16px; }
+body.school-ui .sell-item-form .sell-item-totals .form-group { margin-bottom: 0; }
+body.school-ui .sell-item-form .sell-item-totals .row { display: flex; flex-wrap: wrap; align-items: center; row-gap: 8px; }
+body.school-ui .sell-item-form .sell-item-totals .input-group-btn { display: block; width: 100%; }
+body.school-ui .sell-item-subtitle { color: #596b60; font-size: 13px; margin: 4px 0 0; }
+body.school-ui .sell-item-form .box-body { padding: 24px; }
+body.school-ui .sell-item-form #note { height: 36px; min-height: 36px; resize: vertical; }
+body.school-ui .sell-item-form .sell-item-section { margin: 0 0 16px; color: #263c30; font-size: 15px; font-weight: 600; }
+body.school-ui .sell-item-form .sell-item-heading { margin-bottom: 16px; }
+body.school-ui .sell-item-form .sell-item-heading .sell-item-section { margin-bottom: 4px; }
+body.school-ui .sell-item-form .sell-item-heading p { margin: 0; color: #596b60; font-size: 13px; }
+body.school-ui .sell-item-form .box-body hr { margin: 4px 0 24px; }
+body.school-ui .sell-item-form .ADD { margin-top: 24px; white-space: nowrap; }
+body.school-ui .sell-item-form .sell-item-extra { padding-top: 16px; border-top: 1px solid #e5eae8; }
+body.school-ui .sell-item-form .sell-item-remove { margin: 24px 5px 0; min-width: 36px; }
+body.school-ui .sell-item-form .sell-item-totals { background: #f6f9f7; padding: 20px 24px; }
+body.school-ui .sell-item-form .sell-item-totals .row { justify-content: flex-end; }
+body.school-ui .sell-item-form .sell-item-totals label { display: block; margin-bottom: 6px; color: #536169; font-size: 12px; }
+body.school-ui .sell-item-form .sell-total-title { margin-right: auto; color: #263c30; font-size: 15px; font-weight: 600; }
+body.school-ui .sell-item-form .sell-item-totals input { background: #fff; color: #304c3b; opacity: 1; }
+body.school-ui .content-wrapper .challan-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid #dce3df; }
+body.school-ui .content-wrapper .challan-tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 5px 5px 0 0; background: transparent; color: #40594b; text-decoration: none; }
+body.school-ui .content-wrapper .challan-tabs a:hover { background: #edf5f0; color: #10513d; }
+body.school-ui .content-wrapper .challan-tabs a.active, body.school-ui .content-wrapper .challan-tabs a.active:hover { background: #17684f; color: #fff; }
+body.school-ui .content-wrapper .challan-tabs a.active:focus-visible { outline-color: #103d2d; outline-offset: 2px; }
+@media (max-width: 991px) {
+ body.school-ui .sell-item-form .sell-item-totals .row { justify-content: flex-start; }
+ body.school-ui .sell-item-form .sell-total-title { width: 100%; }
+}
+@media (max-width: 767px) {
+ body.school-ui .sell-item-form .box-body { padding: 20px 16px; }
+ body.school-ui .sell-item-form .ADD, body.school-ui .sell-item-form .sell-item-remove { margin-top: 0; }
+ body.school-ui .sell-item-form .sell-item-totals { padding: 16px; }
+ body.school-ui .sell-item-form .sell-item-totals .form-group { width: 100%; }
+}
 body.school-ui .main-sidebar .ftlayer { display: inline-flex; align-items: center; justify-content: center; }
 body.school-ui .main-sidebar .ftlayer::before { vertical-align: 0; }
 body.school-ui .content-wrapper .box-tools { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
@@ -361,6 +434,12 @@ body.school-ui .studentsidebar .studentname .icon img { width: 32px; height: 32p
 body.school-ui .studentsidebar .student-tittle { padding: 0; margin: 0; line-height: 1.5; }
 @media (max-width: 767px) {
  body.school-ui .content-wrapper .box-header .box-tools { position: static; flex-wrap: wrap; margin-top: 8px; float: none !important; }
+ body.school-ui .school-settings .uploadsticky { position: static; width: 100%; }
+ body.school-ui .school-settings .uploadsticky .btn { max-width: 100%; white-space: normal; }
+ body.school-ui .school-settings .input-group { display: flex; flex-wrap: wrap; width: 100%; gap: 8px; }
+ body.school-ui .school-settings .input-group > .form-control { flex: 1 1 100%; width: 100%; border-radius: 5px; }
+ body.school-ui .school-settings .input-group-btn { width: auto; flex: 1 1 100%; }
+ body.school-ui .school-settings .input-group-btn > .btn { max-width: 100%; margin: 0; white-space: normal; border-radius: 5px; }
  body.school-ui .dataTables_wrapper .dataTables_filter { float: none; text-align: start; }
  body.school-ui .dataTables_wrapper .dataTables_filter label { width: 100%; }
  body.school-ui .dataTables_wrapper .dataTables_filter input { flex: 1; width: 160px; min-width: 0; }
@@ -377,5 +456,25 @@ body.school-ui .studentsidebar .student-tittle { padding: 0; margin: 0; line-hei
  body.school-admin-ui .header-actions .language > .btn { width: 100%; padding-inline: 6px 18px; }
  body.school-admin-ui .header-actions .language .filter-option { width: 100%; text-align: start; }
  body.school-ui .studentsidebar, body.school-ui .studentsidebar.active { top: 150px; height: calc(100dvh - 150px); max-width: calc(100vw - 24px); }
+ body.school-admin-ui .studentsideopen { top: calc(var(--mobile-header-height) + 8px); }
+ body.school-admin-ui .studentsidebar, body.school-admin-ui .studentsidebar.active { top: var(--mobile-header-height); height: calc(100dvh - var(--mobile-header-height)); }
 }
+}
+
+/* Compact uploads keep Bootstrap's floated form columns aligned. */
+@media screen {
+ body.school-ui .dropify-wrapper,
+ body.school-ui .dropify-wrapper.has-preview { height: 36px !important; min-height: 36px; padding: 0; }
+ body.school-ui .dropify-wrapper .dropify-message { flex-direction: row; gap: 8px; padding: 4px 8px; min-width: 0; }
+ body.school-ui .dropify-wrapper.has-preview .dropify-message { display: none; }
+ body.school-ui .dropify-wrapper .dropify-message p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ body.school-ui .dropify-wrapper .dropify-message .file-icon { flex: 0 0 auto; font-size: 16px; }
+ body.school-ui .dropify-wrapper .dropify-preview { position: absolute; inset: 0; padding: 3px 72px 3px 4px; background: #fff; }
+ body.school-ui .dropify-wrapper .dropify-render { position: absolute; top: 3px; left: 4px; width: 28px; height: 28px; line-height: 28px; text-align: center; }
+ body.school-ui .dropify-wrapper .dropify-render img { display: block; width: 28px; height: 28px; max-height: 28px !important; object-fit: contain; }
+ body.school-ui .dropify-wrapper .dropify-infos { position: absolute; inset: 0 68px 0 36px; display: flex; align-items: center; min-height: 0; padding: 0; border: 0; background: transparent; }
+ body.school-ui .dropify-wrapper .dropify-infos-inner { position: static; width: 100%; padding: 0; transform: none; }
+ body.school-ui .dropify-wrapper .dropify-filename { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ body.school-ui .dropify-wrapper .dropify-clear { top: 3px; right: 3px; min-height: 28px; }
+ body.school-ui .dropify-wrapper .dropify-extension { font-size: 10px; }
 }

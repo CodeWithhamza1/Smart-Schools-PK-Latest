@@ -1,18 +1,47 @@
 <style type="text/css">
     .wrapper {overflow: visible;}
 </style>
+<link rel="stylesheet" href="<?php echo base_url(); ?>backend/custom/settings-page.css?v=1">
+<script>
+document.addEventListener('error', function (event) {
+    var image = event.target;
+    if (image.tagName !== 'IMG' || !image.closest('.school-settings .uploadsticky') || image.dataset.settingsFallback) { return; }
+    image.dataset.settingsFallback = '1';
+    image.hidden = true;
+    var message = document.createElement('span');
+    message.className = 'settings-logo-missing';
+    message.textContent = 'Logo unavailable';
+    image.insertAdjacentElement('afterend', message);
+}, true);
+</script>
 
 <!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
+<div class="content-wrapper school-settings">
 
     <section class="content-header">
         <h1><i class="fa fa-gears"></i> <?php echo $this->lang->line('system_settings'); ?></h1>
+        <p class="settings-intro">Manage your school's details, preferences and branding.</p>
     </section>
 
     <!-- Main content -->
     <section class="content">
-        <div class="row">
+        <nav class="settings-nav" aria-label="Settings sections">
+            <a href="#settings-general">General</a>
+            <a href="#settings-session">Academic session</a>
+            <a href="#settings-attendance">Attendance</a>
+            <a href="#settings-language">Language</a>
+            <a href="#settings-date">Date &amp; time</a>
+            <a href="#settings-currency">Currency</a>
+            <a href="#settings-admission">Admission</a>
+            <a href="#settings-staff">Staff ID</a>
+            <a href="#settings-exam">Online examination</a>
+            <a href="#settings-other">Miscellaneous</a>
+            <a href="#settings-app">Mobile app</a>
+            <a href="#settings-branding">Branding</a>
+        </nav>
+        <div class="row settings-layout">
             <div class="col-lg-2 col-md-3 col-sm-12 uploadsticky">
+                <div class="settings-branding-heading" id="settings-branding"><h2>School branding</h2><p>Update the logos used across your school.</p></div>
                 <div class="box box-primary">
                     <div class="box-body text-center">
                         <?php
@@ -89,9 +118,10 @@
             </div>
             <div class="col-lg-10 col-md-9 col-sm-12">
                 <!-- general form elements -->
-                <div class="box box-primary">
+                <div class="box box-primary settings-general-card" id="settings-general">
                     <div class="box-header ptbnull">
                         <h3 class="box-title titlefix"><i class="fa fa-gear"></i> <?php echo $this->lang->line('general_settings'); ?></h3>
+                        <p class="settings-card-description">Review your school's details and preferences below.</p>
                         <div class="box-tools pull-right">
 
                         </div><!-- /.box-tools -->
@@ -158,7 +188,7 @@
 
                                     <div class="col-md-12">
                                         <div class="settinghr"></div>
-                                        <h4 class="session-head"><?php echo $this->lang->line('academic') . " " . $this->lang->line('session'); ?></h4>
+                                        <h4 class="session-head" id="settings-session"><?php echo $this->lang->line('academic') . " " . $this->lang->line('session'); ?></h4>
                                     </div><!--./col-md-12-->
                                     <div class="col-md-6">
                                         <div class="form-group row">
@@ -202,7 +232,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="settinghr"></div>
-                                        <h4 class="session-head"><?php echo $this->lang->line('attendence') . " " . $this->lang->line('type'); ?></h4>
+                                        <h4 class="session-head" id="settings-attendance"><?php echo $this->lang->line('attendence') . " " . $this->lang->line('type'); ?></h4>
                                     </div><!--./col-md-12-->
 
 
@@ -273,7 +303,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="settinghr"></div>
-                                        <h4 class="session-head"><?php echo $this->lang->line('language'); ?></h4>
+                                        <h4 class="session-head" id="settings-language"><?php echo $this->lang->line('language'); ?></h4>
                                     </div><!--./col-md-12-->
 
                                     <div class="col-md-6">
@@ -326,7 +356,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="settinghr"></div>
-                                        <h4 class="session-head"><?php echo $this->lang->line('date') . " " . $this->lang->line('time'); ?></h4>
+                                        <h4 class="session-head" id="settings-date"><?php echo $this->lang->line('date') . " " . $this->lang->line('time'); ?></h4>
                                     </div><!--./col-md-12-->
 
 
@@ -391,7 +421,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="settinghr"></div>
-                                        <h4 class="session-head"><?php echo $this->lang->line('currency') ?></h4>
+                                        <h4 class="session-head" id="settings-currency"><?php echo $this->lang->line('currency') ?></h4>
                                     </div><!--./col-md-12-->
 
 
@@ -446,7 +476,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="settinghr"></div>
-                                        <h4 class="session-head">Admission Number Settings</h4>
+                                        <h4 class="session-head" id="settings-admission">Admission Number Settings</h4>
                                     </div><!--./col-md-12-->
 
                                     <div class="col-md-6">
@@ -517,7 +547,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="settinghr"></div>
-                                        <h4 class="session-head"><?php echo $this->lang->line('staff_id_auto_generation'); ?></h4>
+                                        <h4 class="session-head" id="settings-staff"><?php echo $this->lang->line('staff_id_auto_generation'); ?></h4>
                                     </div><!--./col-md-12-->
                                     <div class="col-md-6">
                                         <div class="form-group row">
@@ -584,7 +614,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="settinghr"></div>
-                                        <h4 class="session-head"><?php echo $this->lang->line('online_examination'); ?></h4>
+                                        <h4 class="session-head" id="settings-exam"><?php echo $this->lang->line('online_examination'); ?></h4>
                                     </div><!--./col-md-12-->
 
                                     <div class="col-md-6">
@@ -613,7 +643,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="settinghr"></div>
-                                        <h4 class="session-head"><?php echo $this->lang->line('miscellaneous'); ?></h4>
+                                        <h4 class="session-head" id="settings-other"><?php echo $this->lang->line('miscellaneous'); ?></h4>
                                     </div><!--./col-md-12-->
                                     <div class="col-md-6">
                                         <div class="form-group row">
@@ -693,7 +723,7 @@
                                         <div class="settinghr"></div>
                                         <div class="relative">   
 
-                                            <h4 class="session-head"><?php echo $this->lang->line('mobile_app'); ?> <?php if ($app_response) { echo "<small class=' alert-success'>(".$this->lang->line('android_app_purchase_code_already_registered').")</small>"; } ?></h4>
+                                            <h4 class="session-head" id="settings-app"><?php echo $this->lang->line('mobile_app'); ?> <?php if ($app_response) { echo "<small class=' alert-success'>(".$this->lang->line('android_app_purchase_code_already_registered').")</small>"; } ?></h4>
 
                                             <?php if (!$app_response) {
                                                 ?>
@@ -736,81 +766,7 @@
 
                                 </div><!--./row-->
 
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="settinghr"></div>
-                                        <h4 class="session-head"><?php echo $this->lang->line('current_theme'); ?></h4>
-                                    </div><!--./col-md-12-->
-                                    <div class="col-sm-12">
-                                        <div id="input-type">
-                                            <div class="row">
-                                                <div class="col-sm-3 col-xs-6 col20">
-                                                    <label class="radio-img">
-                                                        <input name="theme" <?php
-                                                        if ($result->theme == "white.jpg") {
-                                                            echo "checked";
-                                                        }
-                                                        ?> value="white.jpg" type="radio" />
-                                                        <img src="<?php echo base_url(); ?>backend/images/white.jpg">
-                                                        <span class="radiotext">white</span>
-                                                    </label>
-													
-                                                </div>
-                                                <div class="col-sm-3 col-xs-6 col20">
-                                                    <label class="radio-img">
-                                                        <input name="theme" <?php
-                                                        if ($result->theme == "default.jpg") {
-                                                            echo "checked";
-                                                        }
-                                                        ?>  value="default.jpg" type="radio" />
-                                                        <img src="<?php echo base_url(); ?>backend/images/default.jpg">
-                                                        <span class="radiotext">default</span>
-                                                    </label>
-													
-                                                </div>
-                                                <div class="col-sm-3 col-xs-6 col20">
-                                                    <label class="radio-img">
-                                                        <input name="theme" <?php
-                                                        if ($result->theme == "red.jpg") {
-                                                            echo "checked";
-                                                        }
-                                                        ?> value="red.jpg" type="radio" />
-                                                        <img src="<?php echo base_url(); ?>backend/images/red.jpg">
-                                                        <span class="radiotext">red</span>
-                                                    </label>
-													
-                                                </div>
-                                                <div class="col-sm-3 col-xs-6 col20">
-                                                    <label class="radio-img">
-                                                        <input name="theme" <?php
-                                                        if ($result->theme == "blue.jpg") {
-                                                            echo "checked";
-                                                        }
-                                                        ?> value="blue.jpg" type="radio" />
-                                                        <img src="<?php echo base_url(); ?>backend/images/blue.jpg">
-                                                        <span class="radiotext">blue</span>
-                                                    </label>
-													
-                                                </div>
-                                                <div class="col-sm-3 col-xs-6 col20">
-                                                    <label class="radio-img">
-                                                        <input name="theme" <?php
-                                                        if ($result->theme == "gray.jpg") {
-                                                            echo "checked";
-                                                        }
-                                                        ?> value="gray.jpg" type="radio" />
-                                                        <img src="<?php echo base_url(); ?>backend/images/gray.jpg">
-                                                        <span class="radiotext">gray</span>
-                                                    </label>
-													
-                                                </div>
-
-
-                                            </div><!--./row-->
-
-                                        </div>
-                                    </div>
-                                </div>
+                                <input type="hidden" name="theme" value="<?php echo html_escape($result->theme); ?>">
                             </div><!-- /.box-body -->
                             <div class="box-footer">
                                 <?php

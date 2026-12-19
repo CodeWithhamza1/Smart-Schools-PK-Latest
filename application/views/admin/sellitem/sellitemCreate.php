@@ -18,10 +18,11 @@
                 <div class="box box-primary">
                     <div class="box-header with-border">
                         <h3 class="box-title"><?php echo 'Sell item'; ?></h3>
+                        <p class="sell-item-subtitle">Enter the customer and items for this sale.</p>
                     </div><!-- /.box-header -->
                     <!-- form start -->
 
-                    <form  action="<?php echo site_url('admin/sellitem/add') ?>"  id="issueitem" name="employeeform" method="post" accept-charset="utf-8">
+                    <form  action="<?php echo site_url('admin/sellitem/add') ?>"  id="issueitem" class="sell-item-form" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <div class="row">
                                 <?php if ($this->session->flashdata('msg')) { ?>
@@ -60,8 +61,9 @@
 
                                 </div>
 
+                                <div class="col-md-12"><h4 class="sell-item-section">Customer details</h4></div>
                                 <div class="form-group col-md-4 col-sm-4">
-                                    <label for="exampleInputEmail1"><?php echo 'Customer name'; ?></label><small class="req"> *</small>
+                                    <label for="issue_to"><?php echo 'Customer name'; ?></label><small class="req"> *</small>
 
                                     <select  id="issue_to" name="issue_to" class="form-control" required>
                                         <option value=""><?php echo $this->lang->line('select'); ?></option>
@@ -72,7 +74,7 @@
                                 <!-- <div class="clearfix"></div> -->
 
                                 <div class="form-group col-md-4 col-sm-4">
-                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('issue_date'); ?></label><small class="req"> *</small>
+                                    <label for="issue_date"><?php echo $this->lang->line('issue_date'); ?></label><small class="req"> *</small>
                                     <input id="issue_date" name="issue_date" placeholder="" type="date" class="form-control"  value="<?php echo date('Y-m-d'); ?>" />
                                     <span class="text-danger"><?php echo form_error('issue_date'); ?></span>
                                 </div>
@@ -84,12 +86,12 @@
                                 </div>
 
                                 <div class="form-group col-md-4 col-sm-4">
-                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('note'); ?></label>
-                                    <textarea name="note" class="form-control" id="note"/><?php echo set_value('note'); ?></textarea>
+                                    <label for="note"><?php echo $this->lang->line('note'); ?></label>
+                                    <textarea name="note" class="form-control" id="note"><?php echo set_value('note'); ?></textarea>
                                     <span class="text-danger"><?php echo form_error('note'); ?></span>
                                 </div>
                                 <?php // echo $this->Staff_model->getEmployeeId(); die(); ?>
-                                <div class="form-group col-md-4 col-sm-4" style="visibility: hidden">
+                                <div class="form-group col-md-4 col-sm-4" hidden>
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('issue_by'); ?></label><small class="req"> *</small>
                                     <select class="form-control " name="issue_by">
                                         <option value=""><?php echo $this->lang->line('select'); ?></option>
@@ -113,12 +115,13 @@
                                 <hr>
 
                                 <div class="col-md-12">
+                                    <div class="sell-item-heading"><h4 class="sell-item-section">Items</h4><p>Add each item and its quantity.</p></div>
                                     <div class="row">
 
 
 
                                         <div class="form-group col-sm-2">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('item_category'); ?></label><small class="req"> *</small>
+                                            <label for="item_category_id"><?php echo $this->lang->line('item_category'); ?></label><small class="req"> *</small>
 
                                             <select  id="item_category_id" name="item_category_id[]" class="form-control">
                                                 <option value=""><?php echo $this->lang->line('select'); ?></option>
@@ -138,7 +141,7 @@
                                             <span class="text-danger"><?php echo form_error('item_category_id'); ?></span>
                                         </div>
                                         <div class="form-group col-sm-2">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('item'); ?></label><small class="req"> *</small>
+                                            <label for="item_id"><?php echo $this->lang->line('item'); ?></label><small class="req"> *</small>
 
                                             <select  id="item_id" name="item_id[]" class="form-control" >
                                                 <option value=""><?php echo $this->lang->line('select'); ?></option>
@@ -147,7 +150,7 @@
                                             <span class="text-danger"><?php echo form_error('item_id'); ?></span>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('quantity'); ?></label><small class="req"> *</small>
+                                            <label for="quantity"><?php echo $this->lang->line('quantity'); ?></label><small class="req"> *</small>
                                             <input  class="form-control" id="quantity" type="number" name="quantity[]" onchange="getPrice(this)" />
                                             <div id="div_avail">
                                                 <span>Available Quantity : </span>
@@ -155,7 +158,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('discount'); ?></label>
+                                            <label for="discount"><?php echo $this->lang->line('discount'); ?></label>
                                             <input  class="form-control" name="discount[]" type="number" id="discount" onchange="getDiscount(this)"/>
                                             <!--                                            <div id="div_discount" hidden>-->
                                             <!--                                                <span>Price </span>-->
@@ -163,7 +166,7 @@
                                             <!--                                            </div>-->
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('price'); ?></label><small class="req"> *</small>
+                                            <label for="price"><?php echo $this->lang->line('price'); ?></label><small class="req"> *</small>
                                             <input  class="form-control" name="price[]" type="number" id="price"/>
                                             <!--                                            <div id="div_price" hidden>-->
                                             <!--                                                <span>Price </span>-->
@@ -173,7 +176,7 @@
                                         <div class="form-group col-md-1">
                                             <div class="form-group">
                                                 <div class="input-group-btn">
-                                                    <button class="btn blue-hoki ADD" type="button" style="margin-top: 20px;"  onclick="item_details();"> <span class="glyphicon glyphicon-plus" aria-hidden="true"></span> </button>
+                                                    <button class="btn btn-default ADD" type="button" aria-label="Add item" title="Add item" onclick="item_details();"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add item</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -187,28 +190,27 @@
 
                             </div>       
                         </div><!-- /.box-body -->
-                        <div class="box-footer">
+                        <div class="box-footer sell-item-totals">
                             <div class="row">
-                                <div class="form-group col-md-2"></div>
-                                <div class="form-group col-md-2 text-right">Total</div>
+                                <div class="form-group col-md-2 sell-total-title">Summary</div>
                                 <div class="form-group col-md-2">
                                     <div class="form-group">
                                         <div class="input-group-btn">
-                                            <input  class="form-control" id="totalQuantity" disabled/>
+                                            <label for="totalQuantity">Total quantity</label><input class="form-control" id="totalQuantity" aria-label="Total quantity" disabled/>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group col-md-2">
                                     <div class="form-group">
                                         <div class="input-group-btn">
-                                            <input  class="form-control" id="totalDiscount" disabled/>
+                                            <label for="totalDiscount">Total discount</label><input class="form-control" id="totalDiscount" aria-label="Total discount" disabled/>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group col-md-2">
                                     <div class="form-group">
                                         <div class="input-group-btn">
-                                            <input  class="form-control" id="totalPrice" disabled/>
+                                            <label for="totalPrice">Total price</label><input class="form-control" id="totalPrice" aria-label="Total price" disabled/>
                                         </div>
                                     </div>
                                 </div>
@@ -648,24 +650,24 @@
 //        student = document.getElementById('student').value;
 //        feetype_id = document.getElementById('feetype_id').getAttribute('data-code');
 //        alert(feetype_id);
-        divtest.setAttribute("class", "form-group removeclass"+room);
+        divtest.setAttribute("class", "form-group sell-item-extra removeclass"+room);
         var rdiv = 'removeclass'+room;
-        divtest.innerHTML ='<div class="row"><div class="col-md-2"><div class="form-group">\n'+
+        divtest.innerHTML ='<div class="row"><div class="col-md-2"><div class="form-group"><label for="item_category'+room+'">Item category</label>\n'+
             '<select id="item_category'+room+'" name="item_category_id[]" data-room="'+room+'" class="form-control item_category" onchange="getItem(this)" >\n'+
             '<option disabled selected>Item Category *</option></select></div></div>\n'+
-            '<div class="col-md-2" id="itemDiv'+room+'"><div class="form-group">\n'+
+            '<div class="col-md-2" id="itemDiv'+room+'"><div class="form-group"><label for="item_id'+room+'">Item</label>\n'+
             '<select id="item_id'+room+'" name="item_id[]" class="form-control" onchange="getQuantity(this)" data-room="'+room+'">\n'+
-            '</select></div></div><div class="col-md-2"><div class="form-group">\n'+
+            '</select></div></div><div class="col-md-2"><div class="form-group"><label for="quantity'+room+'">Quantity</label>\n'+
             '<input id="quantity'+room+'" name="quantity[]"  type="number" class="form-control" onchange="getPriceNew(this)" data-room="'+room+'" required/>\n'+
             '<div id="div_avail'+room+'" hidden><span>Available Quantity : </span><span id="item_available_quantity'+room+'">0</span></div>\n'+
             '</div></div>\n'+
-            '<div class="col-md-2"><div class="form-group">\n'+
+            '<div class="col-md-2"><div class="form-group"><label for="discount'+room+'">Discount</label>\n'+
             '<input id="discount'+room+'" name="discount[]"  type="number" class="form-control" onchange="getDiscountNew(this)" data-room="'+room+'" required/>\n'+
             '</div></div>\n'+
-            '<div class="col-md-2"><div class="form-group">\n'+
+            '<div class="col-md-2"><div class="form-group"><label for="price'+room+'">Price</label>\n'+
             '<input id="price'+room+'" name="price[]"  type="number" class="form-control" required/>\n'+
             '</div></div>\n'+
-            '<button class="btn btn-danger" type="button" style="margin-left: 5px;" onclick="remove_product_details('+ room +');">\n'+
+            '<button class="btn btn-danger sell-item-remove" type="button" aria-label="Remove item" title="Remove item" onclick="remove_product_details('+ room +');">\n'+
             '<span class="glyphicon glyphicon-minus" aria-hidden="true"></span>\n' +
             '</button><div class="clear"></div></div>';
         objTo.appendChild(divtest);

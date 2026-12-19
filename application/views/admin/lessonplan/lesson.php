@@ -364,13 +364,13 @@
 
 </script>
 <script>
-    document.getElementById("print").style.display = "block";
-    document.getElementById("btnExport").style.display = "block";
+    $("#print").css("display", "block");
+    $("#btnExport").css("display", "block");
 
     function printDiv() {
-        document.getElementById("print").style.display = "none";
+        $("#print").css("display", "none");
         $("#visible").removeClass("hide");
-        document.getElementById("btnExport").style.display = "none";
+        $("#btnExport").css("display", "none");
         var divElements = document.getElementById('transfee').innerHTML;
         var oldPage = document.body.innerHTML;
         document.body.innerHTML =

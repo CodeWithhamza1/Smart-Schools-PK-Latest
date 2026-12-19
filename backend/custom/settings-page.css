@@ -1,0 +1,49 @@
+/* General settings: scoped to the existing settings form and logo controls. */
+@media screen {
+ body.school-ui .school-settings .settings-intro { margin: 6px 0 0; color: #596b60; font-size: 13px; }
+ body.school-ui .school-settings .settings-nav { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; margin: 0 0 20px; padding: 8px; border: 1px solid #dce3df; border-radius: 8px; background: #fff; }
+ body.school-ui .school-settings .settings-nav a { display: inline-flex; flex: 0 0 auto; align-items: center; min-height: 34px; padding: 7px 10px; border-radius: 4px; color: #40594b; font-size: 13px; text-decoration: none; white-space: nowrap; }
+ body.school-ui .school-settings .settings-nav a:hover, body.school-ui .school-settings .settings-nav a:focus-visible { background: #edf5f0; color: #17684f; }
+ body.school-ui .school-settings .settings-layout { display: flex; flex-wrap: wrap; }
+ body.school-ui .school-settings .settings-layout > .uploadsticky { order: 2; width: 260px; flex: 0 0 260px; position: static; }
+ body.school-ui .school-settings .settings-layout > .col-lg-10 { order: 1; flex: 1 1 0; width: auto; min-width: 0; }
+ body.school-ui .school-settings .settings-branding-heading { padding: 4px 4px 12px; }
+ body.school-ui .school-settings .settings-branding-heading h2 { margin: 0 0 6px; color: #263c30; font-size: 16px; font-weight: 600; }
+ body.school-ui .school-settings .settings-branding-heading p, body.school-ui .school-settings .settings-card-description { margin: 4px 0 0; color: #596b60; font-size: 13px; line-height: 1.5; }
+ body.school-ui .school-settings .uploadsticky .box { margin-bottom: 12px; }
+ body.school-ui .school-settings .uploadsticky .box-body { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+ body.school-ui .school-settings .uploadsticky .box-body br { display: none; }
+ body.school-ui .school-settings .uploadsticky img { display: block; width: auto; max-width: 100%; height: 64px; object-fit: contain; margin: 0 auto; }
+ body.school-ui .school-settings .uploadsticky img[hidden] { display: none; }
+ body.school-ui .school-settings .settings-logo-missing { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 64px; border: 1px dashed #c7d4cb; border-radius: 5px; background: #f6f9f7; color: #596b60; font-size: 12px; }
+ body.school-ui .school-settings .uploadsticky .btn { max-width: 100%; min-height: 32px; margin: 0; white-space: normal; }
+ body.school-ui .school-settings .settings-general-card > .box-header { padding: 20px 24px; }
+ body.school-ui .school-settings #schsetting_form > .box-body { padding: 8px 24px 24px; }
+ body.school-ui .school-settings #schsetting_form > .box-body > .row { margin: 0 -8px; }
+ body.school-ui .school-settings #schsetting_form > .box-body > .row > [class*="col-"] { padding-left: 8px; padding-right: 8px; }
+ body.school-ui .school-settings #schsetting_form .form-group.row { margin: 0 0 18px; }
+ body.school-ui .school-settings #schsetting_form .form-group.row > label[class*="col-"],
+ body.school-ui .school-settings #schsetting_form .form-group.row > div[class*="col-"] { float: none; width: 100%; padding: 0; }
+ body.school-ui .school-settings #schsetting_form .form-group.row > label[class*="col-"] { display: block; margin: 0 0 6px; color: #39484f; text-align: start; line-height: 1.4; }
+ body.school-ui .school-settings #schsetting_form .radio-inline { margin-top: 0; padding-top: 8px; padding-bottom: 6px; }
+ body.school-ui .school-settings #schsetting_form .settinghr { margin: 8px 0 0; border-color: #dce3df; }
+ body.school-ui .school-settings #schsetting_form .session-head { margin: 0; padding: 20px 0 16px; color: #263c30; font-size: 15px; font-weight: 600; scroll-margin-top: 75px; }
+ body.school-ui .school-settings #settings-general, body.school-ui .school-settings #settings-branding { scroll-margin-top: 75px; }
+ body.school-ui .school-settings #schsetting_form .help-block { margin-top: 6px; line-height: 1.5; }
+ body.school-ui .school-settings #schsetting_form .box-footer { padding: 16px 24px; }
+ body.school-ui .school-settings #schsetting_form .box-footer::after { content: ''; display: table; clear: both; }
+ body.school-ui .school-settings .radio-img { display: block; max-width: 150px; margin-bottom: 12px; }
+ body.school-ui .school-settings .radio-img img { max-width: 100%; height: auto; }
+ @media (max-width: 991px) {
+  body.school-ui .school-settings .settings-layout > .uploadsticky { width: 100%; flex: 0 0 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  body.school-ui .school-settings .settings-branding-heading { grid-column: 1 / -1; }
+  body.school-ui .school-settings .uploadsticky .box { margin: 0; }
+  body.school-ui .school-settings .settings-layout > .col-lg-10 { flex-basis: 100%; }
+ }
+ @media (max-width: 767px) {
+  body.school-ui .school-settings .settings-nav { flex-wrap: nowrap; overflow-x: auto; }
+  body.school-ui .school-settings .settings-nav a { flex: 0 0 auto; white-space: nowrap; }
+  body.school-ui .school-settings .settings-general-card > .box-header, body.school-ui .school-settings #schsetting_form > .box-body { padding-left: 16px; padding-right: 16px; }
+  body.school-ui .school-settings #schsetting_form .session-head, body.school-ui .school-settings #settings-general, body.school-ui .school-settings #settings-branding { scroll-margin-top: 165px; }
+ }
+}

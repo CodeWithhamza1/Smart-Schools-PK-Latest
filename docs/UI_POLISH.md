@@ -52,3 +52,27 @@ The normal application remains at `http://localhost:8088/`. Refresh with Ctrl+F5
 ## Limits
 
 Shared components cover admin and portal layouts; the current pass exercised representative admin/authentication routes, not every role, dataset, language, device or browser. Public CMS and custom certificate paper designs keep their own templates. Existing portal chart/element errors from the previous report remain outside this pass. Bundled mPDF still has a separate PHP 8.2 compatibility failure; server-generated PDF output was not verified. The earlier browser-print checks are documented in `UI_REDESIGN.md`.
+
+## Second detail review
+
+The follow-up audit loaded 86 admin, accounting, report and settings routes in the isolated QA database. It checked desktop (1440), tablet (768) and phone (320) layouts, adjacent action overlap and console errors. Twenty representative pages received automated contrast checks. This is route/layout coverage, not a claim that every save/delete/send action was executed.
+
+Additional fixes:
+
+- Live-class Start buttons now occupy their own space beside Delete. Nested label text inherits the readable button color. This covers the shared Zoom/Google Meet markup and keeps all destinations and handlers intact.
+- Accounting summaries, account codes, group counts, voucher buttons and totals use readable colors consistent with the school palette. The two accounting screens had 352 failing contrast nodes before correction; their final checks have zero.
+- General Settings logo cards and extension-download controls fit phone widths.
+- Lesson/topic/syllabus templates safely show or hide print controls only when present, avoiding null-element exceptions on empty/search screens.
+- Shared CSS has a new cache version so the fixes load on existing sessions.
+
+The live-action fixture reproduced the screenshot's overlap at 1440, 768, 390 and 320 pixels; all four pass after correction. The populated Google Meet page also passes the overlap checks. Final targeted checks passed for the accounting screens, settings and lesson/topic lists. All eight changed PHP templates passed syntax checks; patch whitespace checks passed.
+
+One intermittent `Unexpected token '<'` error remains on Manage Lesson Plan during the multi-page audit; a separate direct load did not reproduce it. It is recorded as unresolved rather than counted as a clean result. Additional modal/tab interaction automation was rejected by automatic approval review with `blocked by policy`; those interactions were not verified in this pass. No meeting was started, financial entry posted or record deleted.
+
+Evidence: `D:\All Scholls\Smart_schools_backups\2026-12-19-before-ui-polish\validation\ui-deep-review` (`audit.json`, `recheck.json`, live-action before/after results and screenshots). Validation files remain outside the checkout.
+
+## Form layout review
+
+The Sell Item form's invisible Issued By field was consuming space. It is now hidden without disabling or removing the submitted value. Nested group margins and section spacing were reduced, and the add-item action and total fields have accessible names. Item row behavior, field names and submission remain unchanged.
+
+An isolated browser audit checked 39 representative form routes at 1440, 768, 390 and 320 pixels for page/control overflow and JavaScript exceptions. No issues were reported by those checks. Sell Item's Issued By value was checked in `FormData`, and its add/remove controls were exercised without submitting a sale. This is representative layout testing, not verification of every form, dataset or save operation. The audit results and screenshot remain in the external `validation/ui-deep-review` directory.
