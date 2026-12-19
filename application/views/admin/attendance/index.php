@@ -287,10 +287,6 @@ foreach ($attendance_logs as $log) {
                                                 </td>
                                             </tr>
                                         <?php endforeach; ?>
-                                    <?php else: ?>
-                                        <tr>
-                                            <td colspan="8" class="text-center">No attendance records found for today</td>
-                                        </tr>
                                     <?php endif; ?>
                                 </tbody>
                             </table>
@@ -602,6 +598,7 @@ $(document).ready(function() {
             "ordering": true,
             "info": true,
             "autoWidth": false,
+            "language": { "emptyTable": "No attendance records found for today", "zeroRecords": "No matching attendance records" },
             "pageLength": 25,
             "order": [[0, "desc"]]
         });

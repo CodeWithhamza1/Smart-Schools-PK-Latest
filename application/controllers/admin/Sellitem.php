@@ -102,7 +102,7 @@ class Sellitem extends Admin_Controller {
                         'note' => $this->input->post('note'),
                         'quantity' => $quantity[$i],
                         'issue_type' => $this->input->post('account_type'),
-                        'item_category_id' => $item_category_id{$i},
+                        'item_category_id' => $item_category_id[$i],
                         'item_id' => $item_id[$i],
                         'invoice_no' => $invoice_no,
                     );
