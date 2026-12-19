@@ -74,8 +74,9 @@
 
     <link rel="stylesheet" href="<?php echo base_url(); ?>backend/custom/upload-progress.css?v=1">
         <script src="<?php echo base_url(); ?>backend/custom/upload-progress.js?v=2"></script>
+        <?php $this->load->view('layout/ui_assets'); ?>
     </head>
-    <body class="hold-transition skin-blue fixed sidebar-mini">
+    <body class="hold-transition skin-blue fixed sidebar-mini school-ui school-portal-ui">
          <?php
 if ($this->config->item('SSLK') == "") {
     ?>

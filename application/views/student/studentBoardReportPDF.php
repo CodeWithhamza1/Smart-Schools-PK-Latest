@@ -67,8 +67,9 @@ padding: 5px;
             color: black;
         }
     </style>
+<?php $this->load->view('layout/report_styles'); ?>
 </head>
-<body >
+<body  class="school-report">
 <div class="container" style="display: inline-flex;text-align: center; ">
     <div style="padding-left: 20px"><img src="<?php echo base_url() ?>uploads/school_content/logo/<?php echo $settinglist[0]['image']; ?>" alt="Trulli" width="85px" height="85px">
     </div>

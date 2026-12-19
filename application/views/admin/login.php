@@ -211,13 +211,14 @@
             .panel-left { border-radius: 16px; }
         }
     </style>
+<?php $this->load->view('layout/ui_assets'); ?>
 </head>
-<body>
+<body class="school-ui school-auth">
 <div class="auth-wrap">
     <?php
     $empty_notice = empty($notice);
     ?>
-    <div class="auth-grid">
+    <div class="auth-grid<?php echo $empty_notice ? ' auth-grid-simple' : ''; ?>">
         <section class="panel-left">
             <div class="brand-logo">
                 <img src="<?php echo base_url(); ?>uploads/school_content/admin_logo/<?php $this->setting_model->getAdminlogo(); ?>" alt="School Logo">

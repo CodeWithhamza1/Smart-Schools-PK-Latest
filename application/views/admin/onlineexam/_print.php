@@ -67,8 +67,9 @@
 }
 
 </style>
-    </head>
-    <body>       
+    <?php $this->load->view('layout/report_styles'); ?>
+</head>
+    <body class="school-report">
         <div class="container">
 
       <div class="row">

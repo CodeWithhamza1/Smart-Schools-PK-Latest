@@ -50,8 +50,9 @@
             .page-wrapper { padding: 10px; }
         }
     </style>
+<?php $this->load->view('layout/report_styles'); ?>
 </head>
-<body>
+<body class="school-report">
 <div class="page-wrapper">
 
     <button class="print-btn" onclick="window.print()">&#128438; Print</button>

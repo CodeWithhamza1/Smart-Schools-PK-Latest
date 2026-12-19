@@ -318,8 +318,9 @@ $thermal_class = $is_thermal_printer ? 'thermal-printer' : '';
         <title><?php echo $this->lang->line('fees_receipt'); ?></title>
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/bootstrap/css/bootstrap.min.css">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/AdminLTE.min.css">
-    </head>
-    <body class="<?php echo $thermal_class; ?>">
+    <?php $this->load->view('layout/report_styles'); ?>
+</head>
+    <body class="school-report <?php echo $thermal_class; ?>">
     <!-- Thermal Printer Toggle for Testing -->
     <div style="position: fixed; top: 10px; right: 10px; z-index: 9999; background: #fff; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
         <button onclick="toggleThermalMode()" style="background: <?php echo $is_thermal_printer ? '#ff6b6b' : '#4CAF50'; ?>; color: white; border: none; padding: 8px 15px; border-radius: 3px; cursor: pointer;">

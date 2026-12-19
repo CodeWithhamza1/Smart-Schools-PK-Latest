@@ -93,6 +93,7 @@
   </style>
     <link rel="stylesheet" href="<?php echo base_url(); ?>backend/custom/upload-progress.css?v=1">
         <script src="<?php echo base_url(); ?>backend/custom/upload-progress.js?v=2"></script>
+        <?php $this->load->view('layout/ui_assets'); ?>
     </head>
     <?php
     $fee_route_root = strtolower((string) $this->uri->segment(1));
@@ -102,7 +103,7 @@
         || in_array($fee_route_root, array('studentfee', 'challanform', 'familychallanform'), true)
         || ($fee_route_root === 'admin' && in_array($fee_route_controller, $fee_admin_controllers, true));
     ?>
-    <body class="hold-transition skin-blue fixed sidebar-mini<?php echo $is_fee_module ? ' fee-module-modern' : ''; ?>">
+    <body class="hold-transition skin-blue fixed sidebar-mini school-ui school-admin-ui<?php echo $is_fee_module ? ' fee-module-modern' : ''; ?>">
 
 
  <?php

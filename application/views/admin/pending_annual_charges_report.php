@@ -105,8 +105,9 @@
             .detail-table tr { page-break-inside: avoid; }
         }
     </style>
+<?php $this->load->view('layout/report_styles'); ?>
 </head>
-<body>
+<body class="school-report">
     <div class="header">
         <div class="report-title">Pending Annual Charges Report</div>
         <div class="report-subtitle">For the month of: <?php echo $current_month; ?></div>

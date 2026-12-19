@@ -18,8 +18,9 @@
 
             body{background:linear-gradient(to right,#676767 0,#dadada 100%);}
         </style>
-    </head>
-    <body>
+    <?php $this->load->view('layout/ui_assets'); ?>
+</head>
+    <body class="school-ui school-auth">
         <!-- Top content -->
         <div class="top-content">
             <div class="inner-bg">

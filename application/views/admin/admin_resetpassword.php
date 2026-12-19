@@ -14,8 +14,9 @@
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/usertemplate/assets/font-awesome/css/font-awesome.min.css">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/usertemplate/assets/css/form-elements.css">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/usertemplate/assets/css/style.css">
-    </head>
-    <body>
+    <?php $this->load->view('layout/ui_assets'); ?>
+</head>
+    <body class="school-ui school-auth">
         <!-- Top content -->
         <div class="top-content">
             <div class="inner-bg">

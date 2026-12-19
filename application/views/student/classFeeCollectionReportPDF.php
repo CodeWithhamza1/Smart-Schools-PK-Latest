@@ -60,8 +60,9 @@
             color: black;
         }
     </style>
+<?php $this->load->view('layout/report_styles'); ?>
 </head>
-<body >
+<body  class="school-report">
 
 <button id="printpagebutton" onclick="myFunction()">Print this page</button>
 <div class="container" style="display: inline-flex;text-align: center; ">

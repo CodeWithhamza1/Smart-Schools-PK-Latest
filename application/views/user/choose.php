@@ -135,8 +135,9 @@ input[type=radio] {
     .container{width: 100%;}
   }  
         </style>
-    </head>
- <body>   
+    <?php $this->load->view('layout/ui_assets'); ?>
+</head>
+ <body class="school-ui school-auth">
 <section class="top-content">    
 <div class="container">
     <div class="row">

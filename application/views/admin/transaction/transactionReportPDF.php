@@ -46,8 +46,9 @@
             }
         }
     </style>
+<?php $this->load->view('layout/report_styles'); ?>
 </head>
-<body>
+<body class="school-report">
 <button id="printpagebutton" onclick="myFunction()">Print this page</button>
 <h3 style="text-align: center;color: brown;"><b> Profit Loss Report </b></h3>
 <h4 style="text-align: center;color: darkgreen"><b><?php echo date('F d, Y', strtotime($startDate)) . ' To '.  date('F d, Y', strtotime($endDate))?></b></h4>

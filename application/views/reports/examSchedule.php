@@ -194,8 +194,9 @@
                 text-align: center;
             }
         </style>
-    </head>
-    <body>
+    <?php $this->load->view('layout/report_styles'); ?>
+</head>
+    <body class="school-report">
         <header class="clearfix">
             <table style="background: #ffffff !important;">
                 <tr>

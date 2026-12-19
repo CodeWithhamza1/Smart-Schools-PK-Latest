@@ -1,0 +1,115 @@
+/* Dashboard design informed by unslop, Damir Sokolovsky (@heydamir), CC BY 4.0.
+   https://heydamir.design/unslop — scoped to this page to protect other screens. */
+.school-dashboard {
+    --dashboard-ink: #222b30;
+    --dashboard-secondary: #59646a;
+    --dashboard-muted: #68747a;
+    --dashboard-line: #e1e6e7;
+    --dashboard-accent: #17684f;
+    background: #f5f6f6;
+    color: var(--dashboard-ink);
+    min-height: calc(100vh - 50px);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+.school-dashboard .content { padding: 28px 24px 32px; max-width: 1600px; margin: 0 auto; }
+.school-dashboard .row { margin-left: -8px; margin-right: -8px; }
+.school-dashboard .row > [class*="col-"] { padding-left: 8px; padding-right: 8px; }
+.school-dashboard .dashboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.school-dashboard .dashboard-heading h1 { font-size: 26px; line-height: 1.25; font-weight: 600; margin: 0 0 6px; color: var(--dashboard-ink); }
+.school-dashboard .dashboard-heading p { margin: 0; font-size: 14px; color: var(--dashboard-secondary); }
+.school-dashboard .dashboard-period { text-align: right; color: var(--dashboard-secondary); font-size: 13px; line-height: 1.6; white-space: nowrap; }
+.school-dashboard .dashboard-period span { display: block; color: var(--dashboard-muted); font-size: 12px; }
+.school-dashboard .dashboard-metrics { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin: 0 0 24px; }
+.school-dashboard .dashboard-metrics::before, .school-dashboard .dashboard-metrics::after { content: none; }
+.school-dashboard .dashboard-metrics > .dashboard-metric { width: auto; min-width: 0; padding: 0; grid-column: span 3; }
+.school-dashboard .dashboard-metrics > .dashboard-metric:nth-child(-n+3) { grid-column: span 4; }
+.school-dashboard .small-box,
+.school-dashboard .box,
+.school-dashboard .quicklinks-box { background: #fff !important; color: var(--dashboard-ink) !important; border: 1px solid var(--dashboard-line); border-radius: 8px; box-shadow: none; overflow: hidden; }
+.school-dashboard .small-box { margin: 0; height: 100%; text-align: left; }
+.school-dashboard .small-box::before, .school-dashboard .small-box::after { content: none; }
+.school-dashboard .small-box .inner { padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 12px; }
+.school-dashboard .small-box .inner p { order: -1; color: var(--dashboard-secondary); font-size: 13px; font-weight: 400; line-height: 1.4; margin: 0; text-transform: none; letter-spacing: 0; }
+.school-dashboard .small-box .inner h3 { color: var(--dashboard-ink); font-size: clamp(20px, 1.9vw, 30px); font-weight: 600; line-height: 1.25; margin: 0; padding: 0; white-space: nowrap; text-shadow: none; }
+.school-dashboard .small-box.bg-aqua .inner h3 { color: var(--dashboard-accent); }
+.school-dashboard .small-box .icon { display: none; }
+.school-dashboard .small-box > .small-box-footer { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; background: #fff; color: var(--dashboard-accent); border-top: 1px solid #edf0f0; text-align: left; font-size: 12px; font-weight: 500; line-height: 1.5; transition: background-color 120ms ease; }
+.school-dashboard .small-box > .small-box-footer:hover { background: #f3f7f5; color: #10513d; }
+.school-dashboard .small-box-footer i { font-size: 12px; }
+.school-dashboard .box { margin-bottom: 24px; }
+.school-dashboard .box-header { display: flex; align-items: center; gap: 8px; padding: 16px 20px; border-bottom: 1px solid var(--dashboard-line); color: var(--dashboard-secondary); }
+.school-dashboard .box-header > .fa { font-size: 16px; }
+.school-dashboard .box-header .box-title { font-size: 16px; font-weight: 600; line-height: 1.4; margin: 0; color: var(--dashboard-ink); }
+.school-dashboard .box-header .btn { margin-left: auto; flex-shrink: 0; }
+.school-dashboard .box-body { padding: 20px; }
+.school-dashboard .box-body::before, .school-dashboard .box-body::after { content: none; }
+.school-dashboard .box-body > .col-md-12 { float: none; width: 100%; padding: 0; }
+.school-dashboard .btn-info { background: #fff; border: 1px solid #ccd6d2; color: var(--dashboard-accent); border-radius: 4px; padding: 6px 12px; font-size: 12px; font-weight: 500; box-shadow: none; }
+.school-dashboard .btn-info:hover { background: #f1f6f3; border-color: var(--dashboard-accent); }
+.school-dashboard a:focus-visible, .school-dashboard button:focus-visible { outline: 2px solid var(--dashboard-accent); outline-offset: 3px; }
+.school-dashboard .dashboard-overviews { display: flex; flex-wrap: wrap; }
+.school-dashboard .dashboard-overviews > [class*="col-"] { display: flex; width: 100%; }
+.school-dashboard .dashboard-overviews .box { width: 100%; }
+.school-dashboard .topprograssstart { padding: 0; background: transparent; border: 0; box-shadow: none; }
+.school-dashboard .pro-border { display: none; }
+.school-dashboard .topprograssstart p { color: var(--dashboard-secondary); text-transform: none !important; font-size: 12px; margin: 0 0 8px; }
+.school-dashboard .topprograssstart .pull-right { color: var(--dashboard-ink); }
+.school-dashboard .progress-group { margin-bottom: 16px; }
+.school-dashboard .progress-group:last-child { margin-bottom: 0; }
+.school-dashboard .progress-minibar { height: 6px; border-radius: 2px; background: #edf0ef; box-shadow: none; margin: 0; }
+.school-dashboard .progress-bar { background: #89958f; border-radius: 2px; box-shadow: none; transition: none; }
+.school-dashboard .progress-bar-aqua { background: var(--dashboard-accent); }
+.school-dashboard .dashboard-chart-card { margin: 0 0 24px; }
+.school-dashboard .dashboard-chart-card .box-header { border: 0; padding-bottom: 12px; }
+.school-dashboard .dashboard-chart-card .box-body { padding-top: 0; }
+.school-dashboard .dashboard-chart-canvas { height: 260px !important; width: 100% !important; }
+.school-dashboard .dashboard-chart-legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--dashboard-secondary); font-size: 12px; padding-bottom: 16px; }
+.school-dashboard .dashboard-chart-legend span { white-space: nowrap; }
+.school-dashboard .dashboard-chart-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+.school-dashboard .quicklinks-container { margin-bottom: 0; }
+.school-dashboard .quicklinks-header { display: flex; align-items: center; gap: 8px; padding: 16px 20px; border-bottom: 1px solid var(--dashboard-line); color: var(--dashboard-secondary); }
+.school-dashboard .quicklinks-header > i { font-size: 16px; }
+.school-dashboard .quicklinks-header .box-title { font-size: 16px; font-weight: 600; margin: 0; color: var(--dashboard-ink); }
+.school-dashboard .quicklinks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; padding: 8px 20px; }
+.school-dashboard .quicklinks-grid a.quicklink-card { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 56px; padding: 12px 0; border-bottom: 1px solid #edf0ef; color: var(--dashboard-ink); text-decoration: none; background: #fff; transition: color 120ms ease; }
+.school-dashboard .quicklink-icon { display: flex; align-items: center; justify-content: center; flex: 0 0 20px; color: var(--dashboard-muted); font-size: 16px; }
+.school-dashboard .quicklink-content { flex: 1; min-width: 0; }
+.school-dashboard .quicklink-title { font-size: 13px; font-weight: 400; line-height: 1.5; margin: 0; color: inherit; }
+.school-dashboard .quicklink-arrow { font-size: 12px; color: #83918a; }
+.school-dashboard .quicklinks-grid a.quicklink-card:hover { color: var(--dashboard-accent); }
+.school-dashboard .dashalert { border: 1px solid #cfdfd5; background: #eff6f1; color: #24543e; padding: 16px 40px 16px 16px; margin-bottom: 16px; border-radius: 6px; box-shadow: none; }
+.school-dashboard .dashalert a { color: inherit; text-decoration: underline; }
+/* Keep the existing assistant available without a competing glow on this dashboard. */
+.school-dashboard ~ .ss-ai-launcher { width: 44px; height: 44px; background: #17684f; border: 1px solid #12533f; box-shadow: 0 2px 6px rgba(0,0,0,.12); transition: background-color 120ms ease; }
+.school-dashboard ~ .ss-ai-launcher:hover { transform: none; background: #10513d; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.school-dashboard ~ .ss-ai-launcher .ss-ai-launcher-glow { display: none; }
+.school-dashboard ~ .ss-ai-launcher svg { width: 20px; height: 20px; }
+.school-dashboard ~ .ss-ai-launcher:focus-visible { outline: 2px solid #17684f; outline-offset: 3px; }
+@media (min-width: 1200px) {
+    .school-dashboard .dashboard-overviews > [class*="col-"]:first-child { width: 41.666667%; }
+    .school-dashboard .dashboard-overviews > [class*="col-"]:last-child { width: 58.333333%; }
+}
+@media (max-width: 1199px) {
+    .school-dashboard .dashboard-metrics > .dashboard-metric,
+    .school-dashboard .dashboard-metrics > .dashboard-metric:nth-child(-n+3) { grid-column: span 6; }
+    .school-dashboard .small-box .inner h3 { font-size: 26px; }
+    .school-dashboard .quicklinks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+    .school-dashboard .content { padding: 20px 16px; }
+    .school-dashboard .dashboard-heading { align-items: flex-start; margin-bottom: 20px; }
+    .school-dashboard .dashboard-heading h1 { font-size: 24px; }
+    .school-dashboard .dashboard-heading p { font-size: 12px; max-width: 160px; }
+    .school-dashboard .dashboard-period { font-size: 12px; }
+    .school-dashboard .dashboard-period span { font-size: 11px; }
+    .school-dashboard .dashboard-metrics { gap: 12px; }
+    .school-dashboard .dashboard-metrics > .dashboard-metric,
+    .school-dashboard .dashboard-metrics > .dashboard-metric:nth-child(-n+3) { grid-column: span 12; }
+    .school-dashboard .small-box .inner { padding: 16px 20px; gap: 8px; }
+    .school-dashboard .box-header { padding: 16px; }
+    .school-dashboard .box-header .box-title { font-size: 14px; }
+    .school-dashboard .box-body { padding: 16px; }
+    .school-dashboard .dashboard-chart-canvas { height: 220px !important; }
+    .school-dashboard .quicklinks-grid { grid-template-columns: 1fr; padding: 4px 16px; }
+}

@@ -202,8 +202,9 @@
         <title><?php echo $this->lang->line('fees_receipt'); ?></title>
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/bootstrap/css/bootstrap.min.css">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/AdminLTE.min.css">
-    </head>
-    <body>
+    <?php $this->load->view('layout/report_styles'); ?>
+</head>
+    <body class="school-report">
     <div style = 'display:flex; position:absolute; top:0; bottom:0; right:0; left:0; width: 100vw'>
         <div id = '' style = 'margin:auto; width: 100%;'>
             <div class="container" style="width: 100%">

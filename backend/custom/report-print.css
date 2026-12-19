@@ -1,0 +1,26 @@
+/* Shared tabular report finish. Plain CSS supported by the bundled mPDF renderer.
+   Page sizes, column widths, totals, branding and signatures remain template-owned. */
+body.school-report { color: #26352d; background: #fff; }
+body.school-report a { color: #17684f; text-decoration: none; }
+body.school-report h1, body.school-report h2, body.school-report h3 { color: #263c30; }
+body.school-report header { border-bottom-color: #cdd8d0; }
+body.school-report #client { border-left-color: #17684f; }
+body.school-report #invoice h1 { color: #17684f; }
+body.school-report table { border-collapse: collapse; }
+body.school-report table thead th,
+body.school-report table.table th,
+body.school-report table.summary-table th,
+body.school-report table.detail-table th { background: #edf3ef; color: #304c3b; border-color: #cdd8d0; font-weight: bold; }
+body.school-report table.table td,
+body.school-report table.detail-table td,
+body.school-report table.summary-table td { border-color: #dce4de; }
+body.school-report table.table tfoot td { background: #f3f6f4; color: #263c30; }
+body.school-report .report-header { border-bottom-color: #7c9c88; }
+body.school-report .group-header td { background: #edf3ef; color: #304c3b; }
+body.school-report .type-header td { background: #304c3b; color: #fff; }
+body.school-report .print-btn { background: #17684f; color: #fff; border-radius: 4px; }
+body.school-report img[src$="/logo/"] { display: none; }
+@media print {
+ body.school-report { background: #fff; }
+ body.school-report .print-btn, body.school-report .no-print { display: none; }
+}

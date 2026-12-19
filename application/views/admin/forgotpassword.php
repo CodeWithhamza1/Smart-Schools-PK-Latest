@@ -19,8 +19,9 @@ echo $app_name[0]['name'];
         <style type="text/css">
             .nopadding {border-right: 0px solid #ddd;}
         </style>
-    </head>
-    <body>
+    <?php $this->load->view('layout/ui_assets'); ?>
+</head>
+    <body class="school-ui school-auth">
         <!-- Top content -->
         <div class="top-content">
             <div class="inner-bg">

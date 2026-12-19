@@ -1,695 +1,15 @@
-<style>
-    /* Modern Dashboard Styles - Premium & Attractive */
-    :root {
-        --glass-surface: rgba(255, 255, 255, 0.16);
-        --glass-surface-strong: rgba(255, 255, 255, 0.24);
-        --glass-border: rgba(255, 255, 255, 0.28);
-        --glass-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
-        --glass-shadow-hover: 0 18px 40px rgba(15, 23, 42, 0.2);
-    }
-
-    .content-wrapper {
-        background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
-        min-height: 100vh !important;
-    }
-
-    .content {
-        padding: 20px;
-    }
-
-    /* Modern Widget Cards */
-    .small-box {
-        --mx: 50%;
-        --my: 50%;
-        border-radius: 15px;
-        box-shadow: var(--glass-shadow);
-        border: 1px solid var(--glass-border);
-        position: relative;
-        overflow: hidden;
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        background-color: var(--glass-surface);
-        backdrop-filter: blur(18px) saturate(140%);
-        -webkit-backdrop-filter: blur(18px) saturate(140%);
-        margin-bottom: 25px;
-        isolation: isolate;
-    }
-
-    .small-box:hover {
-        transform: translateY(-8px);
-        box-shadow: var(--glass-shadow-hover);
-    }
-
-    .small-box::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 5px;
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 100%);
-    }
-
-    .small-box::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(220px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 60%);
-        opacity: 0;
-        transition: opacity 0.35s ease;
-        pointer-events: none;
-        z-index: 0;
-    }
-
-    .small-box:hover::after {
-        opacity: 1;
-    }
-
-    .small-box .inner {
-        padding: 25px 20px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .small-box .inner h3 {
-        font-size: 36px;
-        font-weight: 700;
-        margin: 0 0 10px;
-        color: #fff;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    .small-box .inner p {
-        font-size: 15px;
-        margin: 0;
-        color: rgba(255, 255, 255, 0.95);
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .small-box .icon {
-        position: absolute;
-        top: 50%;
-        right: 20px;
-        transform: translateY(-50%);
-        font-size: 80px;
-        color: rgba(255, 255, 255, 0.18);
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 18px;
-        width: 92px;
-        height: 92px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 1;
-        transition: all 0.3s ease;
-    }
-
-    .small-box:hover .icon {
-        font-size: 90px;
-        color: rgba(255, 255, 255, 0.25);
-        transform: translateY(-50%) scale(1.04);
-    }
-
-    .small-box-footer {
-        display: block;
-        padding: 12px 20px;
-        text-decoration: none;
-        color: rgba(255, 255, 255, 0.9);
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-        text-align: center;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        font-size: 14px;
-        letter-spacing: 0.3px;
-    }
-
-    .small-box-footer:hover {
-        background: rgba(255, 255, 255, 0.16);
-        color: #fff;
-        text-decoration: none;
-    }
-
-    .small-box-footer i {
-        margin-left: 8px;
-        transition: transform 0.3s ease;
-    }
-
-    .small-box-footer:hover i {
-        transform: translateX(5px);
-    }
-
-    /* Premium Color Schemes with Gradients */
-    .bg-blue {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
-
-    .bg-aqua {
-        background: linear-gradient(135deg, #2af598 0%, #009efd 100%);
-    }
-
-    .bg-orange {
-        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-    }
-
-    .bg-green {
-        background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%);
-    }
-
-    .bg-red {
-        background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
-    }
-
-    .bg-yellow {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    }
-
-    /* Custom color for monthly income */
-    .bg-teal {
-        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    }
-
-    /* Notification Alerts */
-    .dashalert {
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.42);
-        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
-        margin-bottom: 20px;
-        padding: 18px 20px;
-        font-weight: 500;
-        animation: slideInDown 0.5s ease;
-        background: rgba(255, 255, 255, 0.55);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-    }
-
-    @keyframes slideInDown {
-        from {
-            opacity: 0;
-            transform: translateY(-20px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .dashalert a {
-        color: inherit;
-        font-weight: 600;
-        text-decoration: none;
-        border-bottom: 2px solid currentColor;
-        transition: all 0.3s ease;
-    }
-
-    .dashalert a:hover {
-        opacity: 0.8;
-        border-bottom-width: 3px;
-    }
-
-    /* Box Styling for Charts */
-    .box {
-        border-radius: 15px;
-        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.46);
-        margin-bottom: 25px;
-        background: rgba(255, 255, 255, 0.52);
-        backdrop-filter: blur(18px) saturate(135%);
-        -webkit-backdrop-filter: blur(18px) saturate(135%);
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .box:hover {
-        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
-    }
-
-    .box::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 62%);
-        opacity: 0;
-        transition: opacity 0.35s ease;
-        pointer-events: none;
-    }
-
-    .box:hover::after {
-        opacity: 1;
-    }
-
-    .box-header {
-        border-bottom: 2px solid #f5f7fa;
-        padding: 20px;
-        border-radius: 15px 15px 0 0;
-    }
-
-    .box-title {
-        font-size: 18px;
-        font-weight: 700;
-        color: #2c3e50;
-        margin: 0;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    .box-body {
-        padding: 25px;
-    }
-
-    .box-primary {
-        border-top: 4px solid #667eea;
-    }
-
-    .box-info {
-        border-top: 4px solid #2af598;
-    }
-
-    /* Progress Bars */
-    .topprograssstart {
-        background: rgba(255, 255, 255, 0.6);
-        padding: 25px;
-        border-radius: 15px;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-        transition: all 0.3s ease;
-        border: 1px solid rgba(255, 255, 255, 0.46);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-    }
-
-    .topprograssstart:hover {
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-    }
-
-    .pro-border {
-        font-size: 18px;
-        font-weight: 700;
-        color: #2c3e50;
-        padding-bottom: 15px;
-        border-bottom: 3px solid #667eea;
-        margin-bottom: 20px;
-    }
-
-    .progress-minibar {
-        height: 8px;
-        border-radius: 10px;
-        background: #e8ecf1;
-        overflow: hidden;
-        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-
-    .progress-bar {
-        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-        border-radius: 10px;
-        transition: width 1s ease;
-    }
-
-    .progress-bar-aqua {
-        background: linear-gradient(90deg, #2af598 0%, #009efd 100%);
-    }
-
-    .progress-bar-red {
-        background: linear-gradient(90deg, #eb3349 0%, #f45c43 100%);
-    }
-
-    .progress-bar-yellow {
-        background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
-    }
-
-    .progress-bar-green {
-        background: linear-gradient(90deg, #0ba360 0%, #3cba92 100%);
-    }
-
-    /* Quick Links - Modern Card Grid Design */
-    .quicklinks-container {
-        width: 100%;
-        margin-bottom: 30px;
-    }
-
-    .quicklinks-box {
-        background: rgba(255, 255, 255, 0.5);
-        border-radius: 15px;
-        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
-        overflow: hidden;
-        transition: all 0.3s ease;
-        border: 1px solid rgba(255, 255, 255, 0.48);
-        backdrop-filter: blur(18px) saturate(140%);
-        -webkit-backdrop-filter: blur(18px) saturate(140%);
-    }
-
-    .quicklinks-box:hover {
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-    }
-
-    .quicklinks-header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 20px 25px;
-        border-bottom: none;
-    }
-
-    .quicklinks-header i {
-        color: #fff;
-        font-size: 22px;
-        margin-right: 12px;
-        vertical-align: middle;
-    }
-
-    .quicklinks-header h3 {
-        color: #fff;
-        font-size: 20px;
-        font-weight: 700;
-        margin: 0;
-        display: inline-block;
-        vertical-align: middle;
-    }
-
-    .quicklinks-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 15px;
-        padding: 25px;
-    }
-
-    .quicklinks-grid a.quicklink-card {
-        background-color: #ffffff;
-        background-image: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-        border-radius: 12px;
-        padding: 18px 20px;
-        display: flex;
-        align-items: center;
-        text-decoration: none;
-        color: inherit !important;
-        border: 1px solid rgba(255, 255, 255, 0.6);
-        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
-        isolation: isolate;
-        transform: translateZ(0);
-    }
-
-    .quicklinks-grid a.quicklink-card::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 4px;
-        background: linear-gradient(180deg, var(--card-color), var(--card-color-dark));
-        transform: scaleY(0);
-        transition: transform 0.3s ease;
-        z-index: 0;
-    }
-
-    .quicklinks-grid a.quicklink-card:hover::before,
-    .quicklinks-grid a.quicklink-card:focus::before {
-        transform: scaleY(1);
-    }
-
-    .quicklinks-grid a.quicklink-card::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08));
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        pointer-events: none;
-        z-index: 0;
-    }
-
-    .quicklinks-grid a.quicklink-card:hover,
-    .quicklinks-grid a.quicklink-card:focus,
-    .quicklinks-grid a.quicklink-card:active {
-        transform: translate3d(8px, 0, 0);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-        border-color: var(--card-color);
-        background-color: #ffffff !important;
-        background-image: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important;
-        color: inherit !important;
-        text-decoration: none !important;
-    }
-
-    .quicklinks-grid a.quicklink-card:hover::after,
-    .quicklinks-grid a.quicklink-card:focus::after {
-        opacity: 1;
-    }
-
-    .quicklinks-grid a.quicklink-card:visited,
-    .quicklinks-grid a.quicklink-card:link {
-        color: inherit !important;
-        text-decoration: none !important;
-    }
-
-    .quicklinks-grid .quicklink-icon {
-        width: 50px;
-        height: 50px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        color: #fff;
-        margin-right: 15px;
-        flex-shrink: 0;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        transition: all 0.3s ease;
-        background: linear-gradient(135deg, var(--card-color), var(--card-color-dark));
-    }
-
-    .quicklinks-grid .quicklink-card .quicklink-icon,
-    .quicklinks-grid .quicklink-card .quicklink-content,
-    .quicklinks-grid .quicklink-card .quicklink-arrow {
-        position: relative;
-        z-index: 1;
-    }
-
-    .quicklinks-grid a.quicklink-card:hover .quicklink-icon,
-    .quicklinks-grid a.quicklink-card:focus .quicklink-icon {
-        transform: scale(1.1) rotate(5deg);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .quicklinks-grid .quicklink-content {
-        flex: 1;
-    }
-
-    .quicklinks-grid .quicklink-title {
-        font-size: 15px;
-        font-weight: 600;
-        color: #2c3e50;
-        margin: 0;
-        line-height: 1.4;
-        transition: color 0.3s ease;
-    }
-
-    .quicklinks-grid a.quicklink-card:hover .quicklink-title,
-    .quicklinks-grid a.quicklink-card:focus .quicklink-title {
-        color: var(--card-color);
-    }
-
-    .quicklinks-grid .quicklink-arrow {
-        font-size: 18px;
-        color: #95a5a6;
-        margin-left: 10px;
-        transition: all 0.3s ease;
-    }
-
-    .quicklinks-grid a.quicklink-card:hover .quicklink-arrow,
-    .quicklinks-grid a.quicklink-card:focus .quicklink-arrow {
-        color: var(--card-color);
-        transform: translateX(5px);
-    }
-
-    /* Individual card color schemes */
-    .quicklink-card.color-1 {
-        --card-color: #667eea;
-        --card-color-dark: #764ba2;
-    }
-
-    .quicklink-card.color-2 {
-        --card-color: #f093fb;
-        --card-color-dark: #f5576c;
-    }
-
-    .quicklink-card.color-3 {
-        --card-color: #4facfe;
-        --card-color-dark: #00f2fe;
-    }
-
-    .quicklink-card.color-4 {
-        --card-color: #43e97b;
-        --card-color-dark: #38f9d7;
-    }
-
-    .quicklink-card.color-5 {
-        --card-color: #fa709a;
-        --card-color-dark: #fee140;
-    }
-
-    .quicklink-card.color-6 {
-        --card-color: #30cfd0;
-        --card-color-dark: #330867;
-    }
-
-    .quicklink-card.color-7 {
-        --card-color: #a8edea;
-        --card-color-dark: #fed6e3;
-    }
-
-    .quicklink-card.color-8 {
-        --card-color: #ff9a56;
-        --card-color-dark: #ff6a88;
-    }
-
-    .quicklink-card.color-9 {
-        --card-color: #f857a6;
-        --card-color-dark: #ff5858;
-    }
-
-    .quicklink-card.color-10 {
-        --card-color: #0ba360;
-        --card-color-dark: #3cba92;
-    }
-
-    .quicklink-card.color-11 {
-        --card-color: #667eea;
-        --card-color-dark: #764ba2;
-    }
-
-    .quicklink-card.color-12 {
-        --card-color: #f093fb;
-        --card-color-dark: #f5576c;
-    }
-
-    .quicklink-card.color-13 {
-        --card-color: #4facfe;
-        --card-color-dark: #00f2fe;
-    }
-
-    .quicklink-card.color-14 {
-        --card-color: #43e97b;
-        --card-color-dark: #38f9d7;
-    }
-
-    .quicklink-card.color-15 {
-        --card-color: #fa709a;
-        --card-color-dark: #fee140;
-    }
-
-    @media (max-width: 768px) {
-        .quicklinks-grid {
-            grid-template-columns: 1fr;
-            gap: 12px;
-        }
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-        .small-box .inner h3 {
-            font-size: 28px;
-        }
-
-        .small-box .icon {
-            font-size: 60px;
-        }
-
-        .box-header {
-            padding: 15px;
-        }
-    }
-
-    /* Animation on load */
-    .dashboard-metric {
-        animation: fadeInUp 0.6s ease;
-    }
-
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    /* Stagger animation for cards */
-    .dashboard-metric:nth-child(1) {
-        animation-delay: 0.1s;
-    }
-
-    .dashboard-metric:nth-child(2) {
-        animation-delay: 0.2s;
-    }
-
-    .dashboard-metric:nth-child(3) {
-        animation-delay: 0.3s;
-    }
-
-    .dashboard-metric:nth-child(4) {
-        animation-delay: 0.4s;
-    }
-
-    .dashboard-metric:nth-child(5) {
-        animation-delay: 0.5s;
-    }
-
-    .dashboard-metric:nth-child(6) {
-        animation-delay: 0.6s;
-    }
-
-    /* Button improvements */
-    .btn-info {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border: none;
-        border-radius: 8px;
-        padding: 10px 20px;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-    }
-
-    .btn-info:hover {
-        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
-        transform: translateY(-2px);
-    }
-</style>
-
-<style>
-    .quick-exam-dashboard-widget { margin: 20px 0; border: 0; border-radius: 12px; background: linear-gradient(135deg, #334155, #4f46e5); color: #fff; box-shadow: 0 10px 25px rgba(15, 23, 42, .15); }
-    .quick-exam-dashboard-widget .box-header { border-bottom: 1px solid rgba(255,255,255,.18); }
-    .quick-exam-dashboard-widget .box-title, .quick-exam-dashboard-widget .box-header a { color: #fff; }
-    .quick-exam-dashboard-widget .box-header a { margin-top: -5px; }
-    .quick-exam-dashboard-widget .quick-exam-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .quick-exam-dashboard-widget .quick-exam-pill { padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 12px; }
-    .quick-exam-dashboard-widget .table { margin-bottom: 0; color: #fff; }
-    .quick-exam-dashboard-widget .table > thead > tr > th, .quick-exam-dashboard-widget .table > tbody > tr > td { border-color: rgba(255,255,255,.14); }
-    .quick-exam-dashboard-widget .quick-exam-empty { padding: 8px 0 0; opacity: .85; }
-
-    .dashboard-charts-row { margin: 0 -10px 10px; }
-    .dashboard-chart-card { margin: 0 10px 20px; min-height: 360px; }
-    .dashboard-chart-card .box-header { padding: 18px 20px 10px; border-bottom: 0; }
-    .dashboard-chart-card .box-title { font-size: 20px; font-weight: 600; }
-    .dashboard-chart-card .box-body { padding: 0 18px 18px; }
-    .dashboard-chart-canvas { height: 270px !important; width: 100% !important; }
-    .dashboard-chart-legend { display: flex; gap: 14px; flex-wrap: wrap; color: #555; font-size: 13px; padding: 0 0 8px; }
-    .dashboard-chart-legend span { white-space: nowrap; }
-    .dashboard-chart-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
-    @media (max-width: 767px) { .dashboard-chart-card { min-height: 330px; } .dashboard-chart-canvas { height: 230px !important; } }
-</style>
-
-<div class="content-wrapper" style="min-height: 946px;">
-
-    <section class="content">
+<link rel="stylesheet" href="<?php echo base_url(); ?>backend/custom/dashboard.css?v=1">
+
+<div class="content-wrapper school-dashboard">
+
+    <section class="content" aria-label="School dashboard">
+        <header class="dashboard-heading">
+            <div>
+                <h1>Dashboard</h1>
+                <p>School operations overview</p>
+            </div>
+            <div class="dashboard-period"><span>Today</span><time datetime="<?php echo date('Y-m-d'); ?>"><?php echo date('j M Y'); ?></time></div>
+        </header>
 
         <div class="row">
 
@@ -724,7 +44,7 @@
             ?>
             <div class="col-md-12">
 
-                <div class="row">
+                <div class="row dashboard-metrics">
 
                     <?php if ($this->rbac->hasPrivilege('Monthly fees_collection_widget', 'can_view')) { ?>
                         <!-- Total Receivable Fee Box -->
@@ -738,7 +58,7 @@
                                 <div class="icon">
                                     <i class="fa fa-money"></i>
                                 </div>
-                                <a href="<?php echo site_url('studentfee/fee_summary_report_view') ?>" target="_blank" class="small-box-footer">Manage <i class="fa fa-arrow-circle-right"></i></a>
+                                <a href="<?php echo site_url('studentfee/fee_summary_report_view') ?>" target="_blank" class="small-box-footer" aria-label="Manage total receivable fees report">Manage <i class="fa fa-arrow-circle-right"></i></a>
                             </div>
                         </div>
 
@@ -753,7 +73,7 @@
                                 <div class="icon">
                                     <i class="fa fa-money"></i>
                                 </div>
-                                <a href="<?php echo site_url('studentfee/collection_report_dashboard') ?>" target="_blank" class="small-box-footer">Manage <i class="fa fa-arrow-circle-right"></i></a>
+                                <a href="<?php echo site_url('studentfee/collection_report_dashboard') ?>" target="_blank" class="small-box-footer" aria-label="Manage monthly fee collection report">Manage <i class="fa fa-arrow-circle-right"></i></a>
                             </div>
                         </div>
 
@@ -771,7 +91,7 @@
                                 <div class="icon">
                                     <i class="fa fa-money"></i>
                                 </div>
-                                <a href="<?php echo site_url('studentfee/pendingFeeReportView') ?>" target="_blank" class="small-box-footer">Manage <i class="fa fa-arrow-circle-right"></i></a>
+                                <a href="<?php echo site_url('studentfee/pendingFeeReportView') ?>" target="_blank" class="small-box-footer" aria-label="Manage remaining fee balance report">Manage <i class="fa fa-arrow-circle-right"></i></a>
                             </div>
                         </div>
                     <?php } ?>
@@ -787,7 +107,7 @@
                                 <div class="icon">
                                     <i class="fa fa-money"></i>
                                 </div>
-                                <a href="<?php echo site_url('report/expense_dashboard') ?>" target="_blank" class="small-box-footer">Manage <i class="fa fa-arrow-circle-right"></i></a>
+                                <a href="<?php echo site_url('report/expense_dashboard') ?>" target="_blank" class="small-box-footer" aria-label="Manage monthly expenses report">Manage <i class="fa fa-arrow-circle-right"></i></a>
                             </div>
                         </div>
                     <?php } ?>
@@ -803,7 +123,7 @@
                                 <div class="icon">
                                     <i class="fa fa-money"></i>
                                 </div>
-                                <a href="<?php echo site_url('report/income_dashboard') ?>" target="_blank" class="small-box-footer">Manage <i class="fa fa-arrow-circle-right"></i></a>
+                                <a href="<?php echo site_url('report/income_dashboard') ?>" target="_blank" class="small-box-footer" aria-label="Manage monthly income report">Manage <i class="fa fa-arrow-circle-right"></i></a>
                             </div>
                         </div>
 
@@ -820,7 +140,7 @@
                                 <div class="icon">
                                     <i class="fa fa-id-card"></i>
                                 </div>
-                                <a href="<?php echo site_url('student/classStrengthReportPDF') ?>" target="_blank" class="small-box-footer">Manage <i class="fa fa-arrow-circle-right"></i></a>
+                                <a href="<?php echo site_url('student/classStrengthReportPDF') ?>" target="_blank" class="small-box-footer" aria-label="Manage student strength report">Manage <i class="fa fa-arrow-circle-right"></i></a>
                             </div>
                         </div>
                     <?php } ?>
@@ -837,7 +157,7 @@
                                 <div class="icon">
                                     <i class="fa fa-calendar"></i>
                                 </div>
-                                <a href="<?php echo site_url('admin/admin/pendingAnnualChargesPDF') ?>" target="_blank" class="small-box-footer">View Report <i class="fa fa-arrow-circle-right"></i></a>
+                                <a href="<?php echo site_url('admin/admin/pendingAnnualChargesPDF') ?>" target="_blank" class="small-box-footer" aria-label="View report: pending annual charges">View Report <i class="fa fa-arrow-circle-right"></i></a>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -858,7 +178,7 @@
                                     <div class="icon">
                                         <i class="fa fa-users"></i>
                                     </div>
-                                    <a href="<?php echo site_url('admin/staff') ?>" class="small-box-footer">Manage <i class="fa fa-arrow-circle-right"></i></a>
+                                    <a href="<?php echo site_url('admin/staff') ?>" class="small-box-footer" aria-label="Manage staff directory report">Manage <i class="fa fa-arrow-circle-right"></i></a>
                                 </div>
                                 <?php break; ?>
 
@@ -870,7 +190,7 @@
 
             <div class="col-md-12">
 
-                <div class="row">
+                <div class="row dashboard-overviews">
                     <?php if ($this->rbac->hasPrivilege('Monthly fees_collection_widget', 'can_view')) { ?>
                         <div class="col-lg-6">
                             <div class="box box-info">
@@ -982,20 +302,20 @@
                     $chart_staff_days = isset($dashboard_chart_data['staff_days']) ? $dashboard_chart_data['staff_days'] : array();
                     $chart_staff_percent = isset($dashboard_chart_data['staff_percent']) ? $dashboard_chart_data['staff_percent'] : array();
                     ?>
-                    <div class="col-md-6">
+                    <div class="col-md-8">
                         <div class="box dashboard-chart-card">
                             <div class="box-header"><h3 class="box-title">Monthly Comparison</h3></div>
                             <div class="box-body">
-                                <div class="dashboard-chart-legend"><span><i style="background:#7569d9"></i>Income</span><span><i style="background:#df5a2f"></i>Expense</span><span><i style="background:#1b9d75"></i>Fees</span></div>
+                                <div class="dashboard-chart-legend"><span><i style="background:#64748b"></i>Income</span><span><i style="background:#b36d40"></i>Expense</span><span><i style="background:#17684f"></i>Fees</span></div>
                                 <canvas id="dashboardMonthlyComparison" class="dashboard-chart-canvas"></canvas>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <div class="box dashboard-chart-card">
                             <div class="box-header"><h3 class="box-title">Fees Collection &amp; Expenses</h3></div>
                             <div class="box-body">
-                                <div class="dashboard-chart-legend"><span><i style="background:#1b9d75"></i>Fees Collected</span><span><i style="background:#d94f7a"></i>Expenses</span></div>
+                                <div class="dashboard-chart-legend"><span><i style="background:#17684f"></i>Fees Collected</span><span><i style="background:#b36d40"></i>Expenses</span></div>
                                 <canvas id="dashboardFeesExpenses" class="dashboard-chart-canvas"></canvas>
                             </div>
                         </div>
@@ -1004,7 +324,7 @@
                         <div class="box dashboard-chart-card">
                             <div class="box-header"><h3 class="box-title">Student Attendance by Class</h3></div>
                             <div class="box-body">
-                                <div class="dashboard-chart-legend"><span><i style="background:#609b1b"></i>Present</span><span><i style="background:#bd7912"></i>Late</span><span><i style="background:#e64b4b"></i>Absent</span></div>
+                                <div class="dashboard-chart-legend"><span><i style="background:#17684f"></i>Present</span><span><i style="background:#a8792f"></i>Late</span><span><i style="background:#b55650"></i>Absent</span></div>
                                 <canvas id="dashboardStudentAttendance" class="dashboard-chart-canvas"></canvas>
                             </div>
                         </div>
@@ -1013,7 +333,7 @@
                         <div class="box dashboard-chart-card">
                             <div class="box-header"><h3 class="box-title">Teacher Attendance</h3></div>
                             <div class="box-body">
-                                <div class="dashboard-chart-legend"><span><i style="background:#5748b8"></i>Present %</span></div>
+                                <div class="dashboard-chart-legend"><span><i style="background:#17684f"></i>Present %</span></div>
                                 <canvas id="dashboardTeacherAttendance" class="dashboard-chart-canvas"></canvas>
                             </div>
                         </div>
@@ -1188,41 +508,6 @@
                 $quick_exam_completed_tests = isset($quick_exam_widget_data['completed_tests']) ? (int) $quick_exam_widget_data['completed_tests'] : 0;
                 $quick_exam_pending_tests = isset($quick_exam_widget_data['pending_tests']) ? (int) $quick_exam_widget_data['pending_tests'] : 0;
                 ?>
-                <div class="col-md-12">
-                    <div class="box quick-exam-dashboard-widget">
-                        <div class="box-header with-border">
-                            <i class="fa fa-pencil-square-o"></i>
-                            <h3 class="box-title">Test Management</h3>
-                            <a href="<?php echo site_url('admin/quickexam'); ?>" class="btn btn-xs btn-default pull-right">Test Detail</a>
-                        </div>
-                        <div class="box-body">
-                            <div class="quick-exam-stats">
-                                <span class="quick-exam-pill">Tests <strong><?php echo $quick_exam_total_tests; ?></strong></span>
-                                <span class="quick-exam-pill">Entered <strong><?php echo $quick_exam_completed_tests; ?></strong></span>
-                                <span class="quick-exam-pill">Pending <strong><?php echo $quick_exam_pending_tests; ?></strong></span>
-                            </div>
-                            <?php if (!empty($quick_exam_rows)) { ?>
-                                <div class="table-responsive">
-                                    <table class="table table-condensed">
-                                        <thead><tr><th>Event Name</th><th>Class</th><th>T</th><th>P</th></tr></thead>
-                                        <tbody>
-                                            <?php foreach ($quick_exam_rows as $quick_exam_row) { ?>
-                                                <tr>
-                                                    <td><?php echo html_escape($quick_exam_row['event_name']); ?></td>
-                                                    <td><?php echo html_escape($quick_exam_row['class_label']); ?></td>
-                                                    <td><?php echo (int) $quick_exam_row['completed_tests']; ?></td>
-                                                    <td><?php echo (int) $quick_exam_row['pending_tests']; ?></td>
-                                                </tr>
-                                            <?php } ?>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            <?php } else { ?>
-                                <div class="quick-exam-empty">No quick tests found yet. Create tests from the Quick Examination page.</div>
-                            <?php } ?>
-                        </div>
-                    </div>
-                </div>
             <?php } ?>
         </div>
 
@@ -1606,34 +891,32 @@ if ($ai_allowed && $ai_widget_exists) { $this->load->view('partials/ai_widget');
         var staffPercent = <?php echo json_encode($chart_staff_percent); ?>;
         function renderDashboardCharts() {
             if (typeof Chart === 'undefined' || !/^4\./.test(Chart.version || '')) { return; }
-            Chart.defaults.font.family = "'Segoe UI', Tahoma, sans-serif";
-            Chart.defaults.color = '#6b7280';
             var grid = { color: 'rgba(100,116,139,.14)', drawBorder: false };
             var money = function (value) { return Number(value || 0).toLocaleString(); };
             var tooltip = { callbacks: { label: function (context) { return ' ' + context.dataset.label + ': ' + money(context.parsed.y); } } };
-            var common = { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: tooltip } };
+            var common = { animation: false, color: '#59646a', font: { family: "'Segoe UI', Arial, sans-serif" }, responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: tooltip } };
             var lineScale = { x: { grid: { display: false } }, y: { beginAtZero: true, grid: grid, ticks: { callback: money } } };
-            var lineConfig = function (labels, datasets, scales) { return { type: 'line', data: { labels: labels, datasets: datasets }, options: $.extend(true, {}, common, { scales: scales || lineScale, elements: { line: { tension: .38, borderWidth: 3 }, point: { radius: 4, hoverRadius: 6, borderWidth: 2 } } }) }; };
-            var barConfig = function (labels, datasets, scales) { return { type: 'bar', data: { labels: labels, datasets: datasets }, options: $.extend(true, {}, common, { scales: scales || { x: { grid: { display: false } }, y: { beginAtZero: true, grid: grid, ticks: { callback: money } } }, datasets: { bar: { borderRadius: 7, borderSkipped: false, maxBarThickness: 22 } } }) }; };
+            var lineConfig = function (labels, datasets, scales) { return { type: 'line', data: { labels: labels, datasets: datasets }, options: $.extend(true, {}, common, { scales: scales || lineScale, elements: { line: { tension: .15, borderWidth: 2 }, point: { radius: 2, hoverRadius: 4, borderWidth: 2 } } }) }; };
+            var barConfig = function (labels, datasets, scales) { return { type: 'bar', data: { labels: labels, datasets: datasets }, options: $.extend(true, {}, common, { scales: scales || { x: { grid: { display: false } }, y: { beginAtZero: true, grid: grid, ticks: { callback: money } } }, datasets: { bar: { borderRadius: 2, borderSkipped: false, maxBarThickness: 22 } } }) }; };
             function makeChart(id, config) { var canvas = document.getElementById(id); if (canvas) { new Chart(canvas, config); } }
             var lineData = function (label, color, fill, values) { return { label: label, data: values, borderColor: color, backgroundColor: fill, fill: true, pointBackgroundColor: color, pointBorderColor: '#fff' }; };
             makeChart('dashboardMonthlyComparison', lineConfig(chartMonths, [
-                lineData('Income', '#7569d9', 'rgba(117,105,217,.08)', chartIncome),
-                lineData('Expense', '#df5a2f', 'rgba(223,90,47,.05)', chartExpenses),
-                lineData('Fees', '#1b9d75', 'rgba(27,157,117,.12)', chartFees)
+                lineData('Income', '#64748b', 'rgba(100,116,139,.03)', chartIncome),
+                lineData('Expense', '#b36d40', 'rgba(179,109,64,.02)', chartExpenses),
+                lineData('Fees', '#17684f', 'rgba(23,104,79,.07)', chartFees)
             ]));
             makeChart('dashboardFeesExpenses', barConfig(chartMonths, [
-                { label: 'Fees Collected', data: chartFees, backgroundColor: '#1b9d75', borderRadius: 7, borderSkipped: false },
-                { label: 'Expenses', data: chartExpenses, backgroundColor: '#d94f7a', borderRadius: 7, borderSkipped: false }
+                { label: 'Fees Collected', data: chartFees, backgroundColor: '#17684f', borderRadius: 2, borderSkipped: false },
+                { label: 'Expenses', data: chartExpenses, backgroundColor: '#b36d40', borderRadius: 2, borderSkipped: false }
             ]));
             var classLabels = [], classPresent = [], classLate = [], classAbsent = [];
             $.each(classRows, function (_, row) { classLabels.push(row.class_name); classPresent.push(parseInt(row.present, 10) || 0); classLate.push(parseInt(row.late, 10) || 0); classAbsent.push(parseInt(row.absent, 10) || 0); });
             makeChart('dashboardStudentAttendance', barConfig(classLabels, [
-                { label: 'Present', data: classPresent, backgroundColor: '#609b1b', stack: 'attendance' },
-                { label: 'Late', data: classLate, backgroundColor: '#bd7912', stack: 'attendance' },
-                { label: 'Absent', data: classAbsent, backgroundColor: '#e64b4b', stack: 'attendance' }
+                { label: 'Present', data: classPresent, backgroundColor: '#17684f', stack: 'attendance' },
+                { label: 'Late', data: classLate, backgroundColor: '#a8792f', stack: 'attendance' },
+                { label: 'Absent', data: classAbsent, backgroundColor: '#b55650', stack: 'attendance' }
             ], { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, grid: grid, ticks: { precision: 0 } } }));
-            makeChart('dashboardTeacherAttendance', lineConfig(staffDays, [lineData('Present %', '#5748b8', 'rgba(87,72,184,.12)', staffPercent)], { x: { grid: { display: false } }, y: { min: 0, max: 100, grid: grid, ticks: { callback: function (value) { return value + '%'; } } } }));
+            makeChart('dashboardTeacherAttendance', lineConfig(staffDays, [lineData('Present %', '#17684f', 'rgba(23,104,79,.05)', staffPercent)], { x: { grid: { display: false } }, y: { min: 0, max: 100, grid: grid, ticks: { callback: function (value) { return value + '%'; } } } }));
         }
         if (typeof Chart !== 'undefined' && /^4\./.test(Chart.version || '')) { renderDashboardCharts(); }
         else { $.getScript('<?php echo base_url(); ?>backend/plugins/chartjs/Chart.dashboard.min.js', renderDashboardCharts); }
@@ -1662,17 +945,6 @@ if ($ai_allowed && $ai_widget_exists) { $this->load->view('partials/ai_widget');
             });
         });
 
-        document.querySelectorAll('.small-box, .box').forEach(function (node) {
-            node.addEventListener('mousemove', function (event) {
-                var rect = node.getBoundingClientRect();
-                node.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
-                node.style.setProperty('--my', (event.clientY - rect.top) + 'px');
-            });
 
-            node.addEventListener('mouseleave', function () {
-                node.style.setProperty('--mx', '50%');
-                node.style.setProperty('--my', '50%');
-            });
-        });
     });
 </script>

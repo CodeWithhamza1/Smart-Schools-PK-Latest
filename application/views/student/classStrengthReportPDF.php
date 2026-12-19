@@ -379,8 +379,9 @@ function strength_percent($value, $total) {
             }
         }
     </style>
+<?php $this->load->view('layout/report_styles'); ?>
 </head>
-<body>
+<body class="school-report">
 <main class="page">
     <header class="school-header">
         <div class="logo-wrap">
