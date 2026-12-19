@@ -14,3 +14,22 @@
 # Local/reference-only Charts of Accounts module source.
 charts_of_accounts_module_source/
 application/config/groq.php
+# Ephemeral upload processing status and test outputs.
+tmp/upload-optimization/
+tmp/local-server/
+tmp/application-qa/
+tmp/ui-refresh/
+tmp/dashboard-redesign/
+tools/__pycache__/
+
+# Generated runtime files and private user uploads.
+/tmp/
+/tests/
+/application/cache/*
+!/application/cache/index.html
+!/application/cache/.htaccess
+/application/logs/*
+!/application/logs/index.html
+/backend/captcha_images/*
+!/backend/captcha_images/index.html
+/uploads/
