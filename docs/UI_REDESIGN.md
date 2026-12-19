@@ -31,12 +31,12 @@ Tests used the isolated QA database, never the regular local or production datab
 - Exported and inspected five browser print reports: fee collection, attendance, class strength, pending annual charges and chart of accounts.
 - Linted all 48 affected/new PHP templates and checked JavaScript syntax and patch whitespace.
 
-Local artifacts and restorable pre-change templates are under ignored `tmp/ui-refresh/`.
+Historical validation artifacts and restorable templates were archived outside the checkout during cleanup. See `docs/UI_POLISH.md` for the location and follow-up checks.
 
 ## Existing limitations
 
 - Bundled mPDF fails to compile on local PHP 8.2 (`mpdf.php:2172`, curly-brace string offsets). Browser printing works. Legacy server-generated PDF routes need a separate runtime/library compatibility update; their final server PDFs could not be verified here.
-- Empty ZKTeco attendance tables retain the pre-existing DataTables `_DT_CellIndex` exception.
+- The follow-up UI polish fixes the empty ZKTeco attendance DataTables exception.
 - Portal checks retain existing chart/element script errors, including a CDN chart dependency blocked in isolated tests. These are recorded separately from UI validation.
 - This is shared layout coverage plus representative browser testing, not exhaustive testing of every role, report dataset, browser, printer or RTL language.
 

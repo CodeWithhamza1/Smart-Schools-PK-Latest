@@ -50,16 +50,38 @@ $language_name = $language["short_code"];
             theme: "minimal"
         });
 
-        $('.studentsideclose, .overlay').on('click', function () {
+        var studentDrawer = $('.studentsidebar');
+        var studentDrawerToggle = $('#sidebarCollapse');
+        studentDrawer.attr('aria-hidden', 'true').prop('inert', true);
+        studentDrawerToggle.attr({ role: 'button', tabindex: '0', 'aria-label': 'Open related records', 'aria-expanded': 'false' });
+        $('.studentsideclose').attr('aria-label', 'Close related records');
+
+        function closeStudentDrawer() {
+            var returnFocus = studentDrawer.has(document.activeElement).length > 0;
             $('.studentsidebar').removeClass('active');
+            studentDrawer.attr('aria-hidden', 'true').prop('inert', true);
+            studentDrawerToggle.attr('aria-expanded', 'false');
             $('.overlay').fadeOut();
+            if (returnFocus) { studentDrawerToggle.trigger('focus'); }
+        }
+        $('.studentsideclose, .overlay').on('click', function (event) {
+            event.preventDefault();
+            closeStudentDrawer();
         });
 
         $('#sidebarCollapse').on('click', function () {
+            studentDrawer.attr('aria-hidden', 'false').prop('inert', false);
             $('.studentsidebar').addClass('active');
             $('.overlay').fadeIn();
             $('.collapse.in').toggleClass('in');
             $('a[aria-expanded=true]').attr('aria-expanded', 'false');
+            studentDrawerToggle.attr('aria-expanded', 'true');
+            studentDrawer.find('.studentsideclose').first().trigger('focus');
+        }).on('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); $(this).trigger('click'); }
+        });
+        $(document).on('keydown', function (event) {
+            if (event.key === 'Escape' && studentDrawer.hasClass('active')) { closeStudentDrawer(); }
         });
     });
 </script>
@@ -91,7 +113,7 @@ if ($language_name != 'en') {
 <script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/buttons.print.min.js"></script>
 <script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/buttons.colVis.min.js" ></script>
 <script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/dataTables.responsive.min.js" ></script>
-<script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/ss.custom.js" ></script>
+<script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/ss.custom.js?v=2" ></script>
 <!-- <script src="<?php echo base_url(); ?>backend/dist/datatables/js/datetime-moment.js"></script>
 -->
 </body>

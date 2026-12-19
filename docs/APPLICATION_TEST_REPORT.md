@@ -1,5 +1,8 @@
 # Local application test report — 18 December 2026
 
+> Cleanup note (19 December 2026): temporary test scripts and evidence referenced below were archived outside this checkout. These are historical test commands. See `UI_POLISH.md` for the archive location and current verification.
+
+
 The application is functional in the exercised core flows, but the tests found defects. This is an authenticated functional smoke test and focused upload regression run, not exhaustive certification of the entire school system.
 
 ## Confirmed defects

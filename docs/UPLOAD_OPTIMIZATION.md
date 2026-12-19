@@ -1,5 +1,8 @@
 # Upload optimization and progress
 
+> Cleanup note (19 December 2026): temporary test scripts and evidence referenced below were archived outside this checkout. These are historical test commands. See `UI_POLISH.md` for the archive location and current verification.
+
+
 New uploads are processed after existing controller authorization and validation, before the stored filename is derived. Direct uploads use `school_prepare_upload()`. CodeIgniter uploads use `MY_Upload`, including updated `upload->data()` metadata. The separate front CMS bulk media uploader uses the same processor and creates WebP thumbnails. Admin, student/parent and public theme layouts load the shared progress UI.
 
 ## Behavior

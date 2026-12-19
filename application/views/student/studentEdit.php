@@ -209,7 +209,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputFile"><?php echo $this->lang->line('student') . "  " . $this->lang->line('photo'); ?></label>
-                                                    <input class="filestyle form-control" type='file' name='file' id="file" size='20' />
+                                                    <input class="filestyle form-control" type='file' name='file' data-default-file="<?php echo html_escape(!empty($student['image']) ? base_url($student['image']) : ''); ?>" id="file" size='20' />
                                                 </div>
                                                 <span class="text-danger"><?php echo form_error('file'); ?></span>
                                             </div>
@@ -493,7 +493,7 @@ if (!empty($siblings)) {
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputFile"><?php echo $this->lang->line('father') . " " . $this->lang->line('photo'); ?></label>
-                                                    <div><input class="filestyle form-control" type='file' name='father_pic' id="file" size='20' />
+                                                    <div><input class="filestyle form-control" type='file' name='father_pic' data-default-file="<?php echo html_escape(!empty($student['father_pic']) ? base_url($student['father_pic']) : ''); ?>" id="file" size='20' />
                                                     </div>
                                                     <span class="text-danger"><?php echo form_error('father_pic'); ?></span></div>
                                             </div>
@@ -530,7 +530,7 @@ if (!empty($siblings)) {
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputFile"><?php echo $this->lang->line('mother') . " " . $this->lang->line('photo'); ?></label>
-                                                    <div><input class="filestyle form-control" type='file' name='mother_pic' id="file" size='20' />
+                                                    <div><input class="filestyle form-control" type='file' name='mother_pic' data-default-file="<?php echo html_escape(!empty($student['mother_pic']) ? base_url($student['mother_pic']) : ''); ?>" id="file" size='20' />
                                                     </div>
                                                     <span class="text-danger"><?php echo form_error('mother_pic'); ?></span></div>
                                             </div>
@@ -620,7 +620,7 @@ if (!empty($siblings)) {
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputFile"><?php echo $this->lang->line('guardian') . " " . $this->lang->line('photo'); ?></label>
-                                                    <div><input class="filestyle form-control" type='file' name='guardian_pic' id="file" size='20' />
+                                                    <div><input class="filestyle form-control" type='file' name='guardian_pic' data-default-file="<?php echo html_escape(!empty($student['guardian_pic']) ? base_url($student['guardian_pic']) : ''); ?>" id="file" size='20' />
                                                     </div>
                                                     <span class="text-danger"><?php echo form_error('guardian_pic'); ?></span>
                                                 </div>

@@ -85,8 +85,9 @@
         }
         .login-link:hover { color: var(--brand-dark); text-decoration: none; }
     </style>
+<?php $this->load->view('layout/ui_assets'); ?>
 </head>
-<body>
+<body class="school-ui school-auth">
 <div class="auth-wrap">
     <section class="submitted-panel">
         <div class="status-icon">

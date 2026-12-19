@@ -227,7 +227,7 @@
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputFile"><?php echo $this->lang->line('photo'); ?></label>
-                                                    <div><input class="filestyle form-control" type='file' name='file' id="file" size='20' />
+                                                    <div><input class="filestyle form-control" type='file' name='file' data-default-file="<?php echo html_escape(!empty($staff['image']) ? base_url('uploads/staff_images/' . $staff['image']) : ''); ?>" id="file" size='20' />
                                                     </div>
                                                     <span class="text-danger"><?php echo form_error('file'); ?></span></div>
                                             </div>                          

@@ -82,7 +82,7 @@ $(document).ready(function () {
 /*--dropify--*/
 $(document).ready(function(){
                 // Basic
-                $('.filestyle').dropify();
+                $('.filestyle').dropify({ imgFileExtensions: ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'avif'] });
 
                 // Translated
                 $('.dropify-fr').dropify({
