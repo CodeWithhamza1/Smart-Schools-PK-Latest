@@ -66,6 +66,7 @@ class Homework extends Student_Controller
             $data['message'] = $this->input->post('message');
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
                 $time     = md5($_FILES["file"]['name'] . microtime());
+                school_prepare_upload($_FILES["file"], 'content');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
 

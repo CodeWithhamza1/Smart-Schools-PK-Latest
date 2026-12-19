@@ -448,6 +448,7 @@ class Student extends Admin_Controller
             }
 
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'photo');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = $insert_id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -456,6 +457,7 @@ class Student extends Admin_Controller
             }
 
             if (isset($_FILES["father_pic"]) && !empty($_FILES['father_pic']['name'])) {
+                school_prepare_upload($_FILES["father_pic"], 'photo');
                 $fileInfo = pathinfo($_FILES["father_pic"]["name"]);
                 $img_name = $insert_id . "father" . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["father_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -463,6 +465,7 @@ class Student extends Admin_Controller
                 $this->student_model->add($data_img);
             }
             if (isset($_FILES["mother_pic"]) && !empty($_FILES['mother_pic']['name'])) {
+                school_prepare_upload($_FILES["mother_pic"], 'photo');
                 $fileInfo = pathinfo($_FILES["mother_pic"]["name"]);
                 $img_name = $insert_id . "mother" . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["mother_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -471,6 +474,7 @@ class Student extends Admin_Controller
             }
 
             if (isset($_FILES["guardian_pic"]) && !empty($_FILES['guardian_pic']['name'])) {
+                school_prepare_upload($_FILES["guardian_pic"], 'photo');
                 $fileInfo = pathinfo($_FILES["guardian_pic"]["name"]);
                 $img_name = $insert_id . "guardian" . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["guardian_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -483,6 +487,7 @@ class Student extends Admin_Controller
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["first_doc"], 'content');
                 $fileInfo = pathinfo($_FILES["first_doc"]["name"]);
                 $first_title = $this->input->post('first_title');
                 $file_name = $_FILES['first_doc']['name'];
@@ -498,6 +503,7 @@ class Student extends Admin_Controller
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["second_doc"], 'content');
                 $fileInfo = pathinfo($_FILES["second_doc"]["name"]);
                 $second_title = $this->input->post('second_title');
                 $file_name = $_FILES['second_doc']['name'];
@@ -514,6 +520,7 @@ class Student extends Admin_Controller
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["fourth_doc"], 'content');
                 $fileInfo = pathinfo($_FILES["fourth_doc"]["name"]);
                 $fourth_title = $this->input->post('fourth_title');
                 $file_name = $_FILES['fourth_doc']['name'];
@@ -529,6 +536,7 @@ class Student extends Admin_Controller
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["fifth_doc"], 'content');
                 $fileInfo = pathinfo($_FILES["fifth_doc"]["name"]);
                 $fifth_title = $this->input->post('fifth_title');
                 $file_name = $_FILES['fifth_doc']['name'];
@@ -606,6 +614,7 @@ class Student extends Admin_Controller
                     die("Error creating folder $uploaddir");
                 }
 
+                school_prepare_upload($_FILES["first_doc"], 'content');
                 $fileInfo    = pathinfo($_FILES["first_doc"]["name"]);
                 $first_title = $this->input->post('first_title');
                 $file_name   = $_FILES['first_doc']['name'];
@@ -1357,6 +1366,7 @@ class Student extends Admin_Controller
             );
             $insert_id = $this->student_model->add_student_session($data_new);
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'photo');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = $id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -1365,6 +1375,7 @@ class Student extends Admin_Controller
             }
 
             if (isset($_FILES["father_pic"]) && !empty($_FILES['father_pic']['name'])) {
+                school_prepare_upload($_FILES["father_pic"], 'photo');
                 $fileInfo = pathinfo($_FILES["father_pic"]["name"]);
                 $img_name = $id . "father" . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["father_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -1373,6 +1384,7 @@ class Student extends Admin_Controller
             }
 
             if (isset($_FILES["mother_pic"]) && !empty($_FILES['mother_pic']['name'])) {
+                school_prepare_upload($_FILES["mother_pic"], 'photo');
                 $fileInfo = pathinfo($_FILES["mother_pic"]["name"]);
                 $img_name = $id . "mother" . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["mother_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -1381,6 +1393,7 @@ class Student extends Admin_Controller
             }
 
             if (isset($_FILES["guardian_pic"]) && !empty($_FILES['guardian_pic']['name'])) {
+                school_prepare_upload($_FILES["guardian_pic"], 'photo');
                 $fileInfo = pathinfo($_FILES["guardian_pic"]["name"]);
                 $img_name = $id . "guardian" . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["guardian_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);

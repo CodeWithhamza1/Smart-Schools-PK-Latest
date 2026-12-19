@@ -89,6 +89,7 @@ class Content extends Admin_Controller
 
             $insert_id = $this->content_model->add($data, $content_for);
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'content');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = $insert_id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/school_content/material/" . $img_name);
@@ -163,6 +164,7 @@ class Content extends Admin_Controller
 
             $insert_id = $this->content_model->add($data, $content_for);
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'content');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = $insert_id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/school_content/material/" . $img_name);
@@ -254,6 +256,7 @@ class Content extends Admin_Controller
             );
             $this->content_model->addcontentpost($data);
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'photo');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = $id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);

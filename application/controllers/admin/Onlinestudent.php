@@ -264,6 +264,7 @@ class Onlinestudent extends Admin_Controller
 
                 if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
                   
+                    school_prepare_upload($_FILES["file"], 'photo');
                     $fileInfo = pathinfo($_FILES["file"]["name"]);
                     $img_name = $response->student_id . '.' . $fileInfo['extension'];
                     move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -289,6 +290,7 @@ class Onlinestudent extends Admin_Controller
                 }
 
             if (isset($_FILES["father_pic"]) && !empty($_FILES['father_pic']['name'])) {
+                school_prepare_upload($_FILES["father_pic"], 'photo');
                 $fileInfo = pathinfo($_FILES["father_pic"]["name"]);
                 $img_name = $response->student_id . "father" . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["father_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -309,6 +311,7 @@ class Onlinestudent extends Admin_Controller
             }
 
             if (isset($_FILES["mother_pic"]) && !empty($_FILES['mother_pic']['name'])) {
+                school_prepare_upload($_FILES["mother_pic"], 'photo');
                 $fileInfo = pathinfo($_FILES["mother_pic"]["name"]);
                 $img_name = $response->student_id . "mother" . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["mother_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -331,6 +334,7 @@ class Onlinestudent extends Admin_Controller
             }
 
             if (isset($_FILES["guardian_pic"]) && !empty($_FILES['guardian_pic']['name'])) {
+                school_prepare_upload($_FILES["guardian_pic"], 'photo');
                 $fileInfo = pathinfo($_FILES["guardian_pic"]["name"]);
                 $img_name = $response->student_id . "guardian" . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["guardian_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);

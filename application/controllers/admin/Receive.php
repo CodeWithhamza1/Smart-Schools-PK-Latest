@@ -39,6 +39,7 @@ class Receive extends Admin_Controller {
 
             $dispatch_id = $this->Dispatch_model->insert('dispatch_receive', $dispatch);
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'content');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = 'id' . $dispatch_id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/front_office/dispatch_receive/" . $img_name);
@@ -79,6 +80,7 @@ class Receive extends Admin_Controller {
             $this->Dispatch_model->update_dispatch('dispatch_receive', $id, 'receive', $receive);
 
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'content');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = 'id' . $id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/front_office/dispatch_receive/" . $img_name);

@@ -43,6 +43,7 @@ class Complaint extends Admin_Controller {
 
             $complaint_id = $this->complaint_Model->add($complaint);
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'content');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = 'id' . $complaint_id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/front_office/complaints/" . $img_name);
@@ -83,6 +84,7 @@ class Complaint extends Admin_Controller {
             );
 
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'content');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = 'id' . $id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/front_office/complaints/" . $img_name);

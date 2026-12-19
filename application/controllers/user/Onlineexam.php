@@ -144,6 +144,7 @@ class Onlineexam extends Student_Controller
                             $file_name        = "";
                             $upload_file_name = "";
                             if (isset($_FILES["attachment" . $row_value]) && !empty($_FILES["attachment" . $row_value]['name'])) {
+                                school_prepare_upload($_FILES["attachment" . $row_value], 'content');
                                 $file_name        = $_FILES["attachment" . $row_value]["name"];
                                 $fileInfo         = pathinfo($_FILES["attachment" . $row_value]["name"]);
                                 $upload_file_name = time() . uniqid(rand()) . '.' . $fileInfo['extension'];

@@ -45,6 +45,7 @@ class Visitors extends Admin_Controller {
             $visitor_id = $this->Visitors_model->add($visitors);
 
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'content');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = 'id' . $visitor_id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/front_office/visitors/" . $img_name);
@@ -96,6 +97,7 @@ class Visitors extends Admin_Controller {
                 'note' => $this->input->post('note')
             );
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'content');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
 
                 $img_name = 'id' . $id . '.' . $fileInfo['extension'];

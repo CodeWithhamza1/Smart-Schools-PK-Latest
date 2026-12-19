@@ -188,7 +188,7 @@
         });
         $('#detail').on('show.bs.modal', function (e) {
             var data = $(e.relatedTarget).data();
-        if(data.media_type === 'image/png'||data.media_type === 'image/jpeg'|| data.media_type === 'image/jpeg'|| data.media_type === 'image/jpeg'|| data.media_type ==='image/gif'){
+        if(data.media_type === 'image/webp'||data.media_type === 'image/png'||data.media_type === 'image/jpeg'|| data.media_type === 'image/jpeg'|| data.media_type === 'image/jpeg'|| data.media_type ==='image/gif'){
          var media_content_path = "<a href='" + data.image + "' target='_blank'>" + data.image + "</a>";
         }else{
             var media_content_path = "<a href='" + data.source + "' target='_blank'>" + data.source + "</a>"; 

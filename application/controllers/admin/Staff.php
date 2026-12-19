@@ -688,6 +688,7 @@ class Staff extends Admin_Controller
                     $this->customfield_model->insertRecord($custom_value_array, $insert_id);
                 }
                 if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                    school_prepare_upload($_FILES["file"], 'photo');
                     $fileInfo = pathinfo($_FILES["file"]["name"]);
                     $img_name = $insert_id . '.' . $fileInfo['extension'];
                     move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/staff_images/" . $img_name);
@@ -700,6 +701,7 @@ class Staff extends Admin_Controller
                     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                         die("Error creating folder $uploaddir");
                     }
+                    school_prepare_upload($_FILES["first_doc"], 'content');
                     $fileInfo    = pathinfo($_FILES["first_doc"]["name"]);
                     $first_title = 'resume';
                     $filename    = "resume" . $staff_id . '.' . $fileInfo['extension'];
@@ -716,6 +718,7 @@ class Staff extends Admin_Controller
                     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                         die("Error creating folder $uploaddir");
                     }
+                    school_prepare_upload($_FILES["second_doc"], 'content');
                     $fileInfo       = pathinfo($_FILES["second_doc"]["name"]);
                     $first_title    = 'joining_letter';
                     $filename       = "joining_letter" . $staff_id . '.' . $fileInfo['extension'];
@@ -732,6 +735,7 @@ class Staff extends Admin_Controller
                     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                         die("Error creating folder $uploaddir");
                     }
+                    school_prepare_upload($_FILES["third_doc"], 'content');
                     $fileInfo           = pathinfo($_FILES["third_doc"]["name"]);
                     $first_title        = 'resignation_letter';
                     $filename           = "resignation_letter" . $staff_id . '.' . $fileInfo['extension'];
@@ -747,6 +751,7 @@ class Staff extends Admin_Controller
                     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                         die("Error creating folder $uploaddir");
                     }
+                    school_prepare_upload($_FILES["fourth_doc"], 'content');
                     $fileInfo     = pathinfo($_FILES["fourth_doc"]["name"]);
                     $fourth_title = 'uploads/staff_images/' . 'Other Doucment';
                     $fourth_doc   = "otherdocument" . $staff_id . '.' . $fileInfo['extension'];
@@ -1218,6 +1223,7 @@ class Staff extends Admin_Controller
             }
 
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'photo');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = $id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/staff_images/" . $img_name);
@@ -1230,6 +1236,7 @@ class Staff extends Admin_Controller
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["first_doc"], 'content');
                 $fileInfo    = pathinfo($_FILES["first_doc"]["name"]);
                 $first_title = 'resume';
                 $resume_doc  = "resume" . $id . '.' . $fileInfo['extension'];
@@ -1245,6 +1252,7 @@ class Staff extends Admin_Controller
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["second_doc"], 'content');
                 $fileInfo           = pathinfo($_FILES["second_doc"]["name"]);
                 $first_title        = 'joining_letter';
                 $joining_letter_doc = "joining_letter" . $id . '.' . $fileInfo['extension'];
@@ -1260,6 +1268,7 @@ class Staff extends Admin_Controller
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["third_doc"], 'content');
                 $fileInfo               = pathinfo($_FILES["third_doc"]["name"]);
                 $first_title            = 'resignation_letter';
                 $resignation_letter_doc = "resignation_letter" . $id . '.' . $fileInfo['extension'];
@@ -1275,6 +1284,7 @@ class Staff extends Admin_Controller
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["fourth_doc"], 'content');
                 $fileInfo     = pathinfo($_FILES["fourth_doc"]["name"]);
                 $fourth_title = 'Other Doucment';
                 $fourth_doc   = "otherdocument" . $id . '.' . $fileInfo['extension'];

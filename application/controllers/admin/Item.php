@@ -158,6 +158,7 @@ class Item extends Admin_Controller {
             $insert_id = $this->item_model->add($data);
             $insert_id = $this->item_model->add($data);
             if (isset($_FILES["item_photo"]) && !empty($_FILES['item_photo']['name'])) {
+                school_prepare_upload($_FILES["item_photo"], 'content');
                 $fileInfo = pathinfo($_FILES["item_photo"]["name"]);
                 $img_name = $id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["item_photo"]["tmp_name"], "./uploads/inventory_items/" . $img_name);

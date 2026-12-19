@@ -35,6 +35,8 @@ if ($front_setting->is_active_rtl) {
 }
 ?>
         <?php echo $front_setting->google_analytics; ?>
+    <link rel="stylesheet" href="<?php echo base_url(); ?>backend/custom/upload-progress.css?v=1">
+        <script src="<?php echo base_url(); ?>backend/custom/upload-progress.js?v=2"></script>
     </head>
     <body>
 

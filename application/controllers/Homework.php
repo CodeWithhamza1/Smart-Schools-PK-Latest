@@ -258,6 +258,7 @@ class Homework extends Admin_Controller
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["userfile"], 'content');
                 $fileInfo = pathinfo($_FILES["userfile"]["name"]);
                 $document = basename($_FILES['userfile']['name']);
 
@@ -382,6 +383,7 @@ class Homework extends Admin_Controller
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["userfile"], 'content');
                 $fileInfo = pathinfo($_FILES["userfile"]["name"]);
                 $document = basename($_FILES['userfile']['name']);
                 $img_name = $id . '.' . $fileInfo['extension'];

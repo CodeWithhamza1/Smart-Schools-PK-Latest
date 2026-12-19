@@ -48,6 +48,7 @@ class Timeline extends Admin_Controller {
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["timeline_doc"], 'content');
                 $fileInfo = pathinfo($_FILES["timeline_doc"]["name"]);
                 $document = 'uploads/student_timeline/' . basename($_FILES['timeline_doc']['name']);
 
@@ -105,6 +106,7 @@ class Timeline extends Admin_Controller {
                 if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
                     die("Error creating folder $uploaddir");
                 }
+                school_prepare_upload($_FILES["timeline_doc"], 'content');
                 $fileInfo = pathinfo($_FILES["timeline_doc"]["name"]);
                 $document = 'uploads/staff_timeline/' . basename($_FILES['timeline_doc']['name']);
 

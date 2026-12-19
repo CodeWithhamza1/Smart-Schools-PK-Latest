@@ -75,6 +75,13 @@ class ImageResize {
                 //========
                 //folder path setup
                 //file name setup
+                // Process each bulk file independently after the controller's validation.
+                $upload = array();
+                foreach (array('name', 'type', 'tmp_name', 'error', 'size') as $key) {
+                    $upload[$key] = $this->file_data[$key][$x];
+                }
+                school_prepare_upload($upload, 'content');
+                foreach ($upload as $key => $value) { $this->file_data[$key][$x] = $value; }
                 $this->curr_tmp_name = $this->file_data['tmp_name'][$x];
                 $this->new_file_name = $this->file_data['name'][$x];
                 $tot_rows = $this->CI->cms_media_model->getSlug($this->new_file_name);
@@ -94,7 +101,7 @@ class ImageResize {
                 //upload image
                 if (move_uploaded_file($this->curr_tmp_name, $upload_image)) {
                     //thumbnail creation
-                    $this->image_size_info = filesize($this->curr_tmp_name);
+                    $this->image_size_info = filesize($upload_image);
 
                     $img_array = array(
                         'store_name' => $this->new_file_name,
@@ -108,7 +115,7 @@ class ImageResize {
                     );
 
                     if ($this->generate_thumbnails) {
-                        if ($file_ext == 'image/jpeg' || $file_ext == 'image/png' || $file_ext == 'image/gif') {
+                        if ($file_ext == 'image/jpeg' || $file_ext == 'image/png' || $file_ext == 'image/gif' || $file_ext == 'image/webp') {
                             $thumbnail = $this->thumbnail_destination_dir . $fileName;
                             list($width, $height) = getimagesize($upload_image);
                             $img_array['height'] = $height;
@@ -116,8 +123,14 @@ class ImageResize {
                             $thumb_width = $this->thumbnail_size;
                             $thumb_height = $this->thumbnail_size;
                             $thumb_create = imagecreatetruecolor($thumb_width, $thumb_height);
+                            imagealphablending($thumb_create, false);
+                            imagesavealpha($thumb_create, true);
+                            imagefill($thumb_create, 0, 0, imagecolorallocatealpha($thumb_create, 0, 0, 0, 127));
 
                             switch ($file_ext) {
+                                case 'image/webp':
+                                    $source = imagecreatefromwebp($upload_image);
+                                    break;
                                 case 'image/jpeg':
                                     $source = imagecreatefromjpeg($upload_image);
                                     break;
@@ -130,9 +143,11 @@ class ImageResize {
                                 default:
                                 
                             }
-
                             imagecopyresized($thumb_create, $source, 0, 0, 0, 0, $thumb_width, $thumb_height, $width, $height);
                             switch ($file_ext) {
+                                case 'image/webp':
+                                    imagewebp($thumb_create, $thumbnail, 80);
+                                    break;
                                 case 'image/jpeg':
                                     imagejpeg($thumb_create, $thumbnail, 100);
                                     break;
@@ -146,6 +161,8 @@ class ImageResize {
                                 default:
                                 
                             }
+                            imagedestroy($source);
+                            imagedestroy($thumb_create);
                         }
                     }
                     $this->resized_response[] = $img_array;

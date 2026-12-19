@@ -62,6 +62,7 @@ class Frontcms extends Admin_Controller {
 
 
             if (isset($_FILES["logo"]) && !empty($_FILES["logo"]['name'])) {
+                school_prepare_upload($_FILES["logo"], 'content');
                 $newLogoName = $this->customlib->uniqueFileName('front_logo-', $_FILES["logo"]['name']);
                 $logo_dir = "./uploads/school_content/logo/" . $newLogoName;
                 if (move_uploaded_file($_FILES["logo"]["tmp_name"], $logo_dir)) {

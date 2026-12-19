@@ -45,6 +45,7 @@ class Income extends Admin_Controller
             );
             $insert_id = $this->income_model->add($data);
             if (isset($_FILES["documents"]) && !empty($_FILES['documents']['name'])) {
+                school_prepare_upload($_FILES["documents"], 'content');
                 $fileInfo = pathinfo($_FILES["documents"]["name"]);
                 $img_name = $insert_id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["documents"]["tmp_name"], "./uploads/school_income/" . $img_name);
@@ -212,6 +213,7 @@ class Income extends Admin_Controller
             );
             $insert_id = $this->income_model->add($data);
             if (isset($_FILES["documents"]) && !empty($_FILES['documents']['name'])) {
+                school_prepare_upload($_FILES["documents"], 'content');
                 $fileInfo = pathinfo($_FILES["documents"]["name"]);
                 $img_name = $id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["documents"]["tmp_name"], "./uploads/school_income/" . $img_name);

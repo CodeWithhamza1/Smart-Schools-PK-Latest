@@ -42,6 +42,7 @@ class Print_headerfooter extends Admin_Controller {
         } else {
          
             if (isset($_FILES["header_image"]) && !empty($_FILES['header_image']['name'])) {
+                school_prepare_upload($_FILES["header_image"], 'content');
                 $fileInfo = pathinfo($_FILES["header_image"]["name"]);
                 $img_name = 'header_image.' . $fileInfo['extension'];
 

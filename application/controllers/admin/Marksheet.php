@@ -138,6 +138,7 @@ class Marksheet extends Admin_Controller {
 
             if (isset($_FILES["left_logo"]) && !empty($_FILES["left_logo"]['name'])) {
                 $time = md5($_FILES["left_logo"]['name'] . microtime());
+                school_prepare_upload($_FILES["left_logo"], 'content');
                 $fileInfo = pathinfo($_FILES["left_logo"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["left_logo"]["tmp_name"], "./uploads/marksheet/" . $img_name);
@@ -145,6 +146,7 @@ class Marksheet extends Admin_Controller {
             }
             if (isset($_FILES["right_logo"]) && !empty($_FILES["right_logo"]['name'])) {
                 $time = md5($_FILES["right_logo"]['name'] . microtime());
+                school_prepare_upload($_FILES["right_logo"], 'content');
                 $fileInfo = pathinfo($_FILES["right_logo"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["right_logo"]["tmp_name"], "./uploads/marksheet/" . $img_name);
@@ -152,18 +154,21 @@ class Marksheet extends Admin_Controller {
             }
             if (isset($_FILES["left_sign"]) && !empty($_FILES["left_sign"]['name'])) {
                 $time = md5($_FILES["left_sign"]['name'] . microtime());
+                school_prepare_upload($_FILES["left_sign"], 'content');
                 $fileInfo = pathinfo($_FILES["left_sign"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["left_sign"]["tmp_name"], "./uploads/marksheet/" . $img_name);
                 $insert_data['left_sign'] = $img_name;
             }if (isset($_FILES["middle_sign"]) && !empty($_FILES["middle_sign"]['name'])) {
                 $time = md5($_FILES["middle_sign"]['name'] . microtime());
+                school_prepare_upload($_FILES["middle_sign"], 'content');
                 $fileInfo = pathinfo($_FILES["middle_sign"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["middle_sign"]["tmp_name"], "./uploads/marksheet/" . $img_name);
                 $insert_data['middle_sign'] = $img_name;
             }if (isset($_FILES["right_sign"]) && !empty($_FILES["right_sign"]['name'])) {
                 $time = md5($_FILES["right_sign"]['name'] . microtime());
+                school_prepare_upload($_FILES["right_sign"], 'content');
                 $fileInfo = pathinfo($_FILES["right_sign"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["right_sign"]["tmp_name"], "./uploads/marksheet/" . $img_name);
@@ -171,6 +176,7 @@ class Marksheet extends Admin_Controller {
             }
             if (isset($_FILES["background_img"]) && !empty($_FILES["background_img"]['name'])) {
                 $time = md5($_FILES["background_img"]['name'] . microtime());
+                school_prepare_upload($_FILES["background_img"], 'content');
                 $fileInfo = pathinfo($_FILES["background_img"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["background_img"]["tmp_name"], "./uploads/marksheet/" . $img_name);
@@ -358,6 +364,7 @@ class Marksheet extends Admin_Controller {
 
             if (isset($_FILES["left_logo"]) && !empty($_FILES["left_logo"]['name'])) {
                 $time = md5($_FILES["left_logo"]['name'] . microtime());
+                school_prepare_upload($_FILES["left_logo"], 'content');
                 $fileInfo = pathinfo($_FILES["left_logo"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["left_logo"]["tmp_name"], "./uploads/marksheet/" . $img_name);
@@ -365,6 +372,7 @@ class Marksheet extends Admin_Controller {
             }
             if (isset($_FILES["right_logo"]) && !empty($_FILES["right_logo"]['name'])) {
                 $time = md5($_FILES["right_logo"]['name'] . microtime());
+                school_prepare_upload($_FILES["right_logo"], 'content');
                 $fileInfo = pathinfo($_FILES["right_logo"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["right_logo"]["tmp_name"], "./uploads/marksheet/" . $img_name);
@@ -372,18 +380,21 @@ class Marksheet extends Admin_Controller {
             }
             if (isset($_FILES["left_sign"]) && !empty($_FILES["left_sign"]['name'])) {
                 $time = md5($_FILES["left_sign"]['name'] . microtime());
+                school_prepare_upload($_FILES["left_sign"], 'content');
                 $fileInfo = pathinfo($_FILES["left_sign"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["left_sign"]["tmp_name"], "./uploads/marksheet/" . $img_name);
                 $insert_data['left_sign'] = $img_name;
             }if (isset($_FILES["middle_sign"]) && !empty($_FILES["middle_sign"]['name'])) {
                 $time = md5($_FILES["middle_sign"]['name'] . microtime());
+                school_prepare_upload($_FILES["middle_sign"], 'content');
                 $fileInfo = pathinfo($_FILES["middle_sign"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["middle_sign"]["tmp_name"], "./uploads/marksheet/" . $img_name);
                 $insert_data['middle_sign'] = $img_name;
             }if (isset($_FILES["right_sign"]) && !empty($_FILES["right_sign"]['name'])) {
                 $time = md5($_FILES["right_sign"]['name'] . microtime());
+                school_prepare_upload($_FILES["right_sign"], 'content');
                 $fileInfo = pathinfo($_FILES["right_sign"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["right_sign"]["tmp_name"], "./uploads/marksheet/" . $img_name);
@@ -391,6 +402,7 @@ class Marksheet extends Admin_Controller {
             }
             if (isset($_FILES["background_img"]) && !empty($_FILES["background_img"]['name'])) {
                 $time = md5($_FILES["background_img"]['name'] . microtime());
+                school_prepare_upload($_FILES["background_img"], 'content');
                 $fileInfo = pathinfo($_FILES["background_img"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["background_img"]["tmp_name"], "./uploads/marksheet/" . $img_name);

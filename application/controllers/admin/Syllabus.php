@@ -185,6 +185,7 @@ class Syllabus extends Admin_Controller
             $insert_id = $this->lessonplan_model->add_syllabus($data);
 
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                school_prepare_upload($_FILES["file"], 'content');
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = time() . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/syllabus_attachment/" . $img_name);
@@ -192,6 +193,7 @@ class Syllabus extends Admin_Controller
                 $this->lessonplan_model->update_syllabus($data_img);
             }
             if (isset($_FILES["lacture_video"]) && !empty($_FILES['lacture_video']['name'])) {
+                school_prepare_upload($_FILES["lacture_video"], 'content');
                 $fileInfo = pathinfo($_FILES["lacture_video"]["name"]);
                 $img_name = time() . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["lacture_video"]["tmp_name"], "./uploads/syllabus_attachment/lacture_video/" . $img_name);

@@ -19,7 +19,20 @@ class Filetype_model extends CI_Model
 
         $query = $this->db->get();
 
-        return $query->row();
+        $row = $query->row();
+        // Add WebP alongside enabled raster image types without changing saved policy.
+        if ($row) {
+            foreach (array('image', 'file') as $prefix) {
+                $extension = $prefix . '_extension';
+                $mime = $prefix . '_mime';
+                if (isset($row->$extension, $row->$mime)
+                    && preg_match('/(?:^|,)\s*(?:jpg|jpeg|png)\s*(?:,|$)/i', $row->$extension)) {
+                    $row->$extension .= ',webp';
+                    $row->$mime .= ',image/webp';
+                }
+            }
+        }
+        return $row;
 
     }
 

@@ -91,6 +91,8 @@
         @media (min-width: 768px) and (max-width: 1499px) { .header-actions { gap: 5px; } .header-actions .navbar-form { min-width: 175px; max-width: 245px; } .today-collection-pill { flex-basis: 132px; width: 132px; padding: 0 8px; } .today-profit-pill { flex-basis: 122px; width: 122px; } .today-collection-label { display: none; } .header-actions .headertopmenu > li > a { padding-left: 8px; padding-right: 8px; } }
         @media (max-width: 767px) { .main-header { height: 100px; max-height: 100px; } .main-header .logo, .main-header > .navbar { height: 50px; max-height: 50px; } .fixed .content-wrapper, .fixed .right-side { padding-top: 100px; } .fixed .main-sidebar, .fixed .left-side { padding-top: 100px; } .header-actions { gap: 4px; height: 50px; min-height: 50px; } .today-collection-pill { flex-basis: 112px; width: 112px; height: 32px; padding: 0 7px; } .today-profit-pill { flex-basis: 105px; width: 105px; } .today-collection-label { display: none; } }
   </style>
+    <link rel="stylesheet" href="<?php echo base_url(); ?>backend/custom/upload-progress.css?v=1">
+        <script src="<?php echo base_url(); ?>backend/custom/upload-progress.js?v=2"></script>
     </head>
     <?php
     $fee_route_root = strtolower((string) $this->uri->segment(1));

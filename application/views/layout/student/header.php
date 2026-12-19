@@ -72,6 +72,8 @@
             var start_week="<?php echo $this->customlib->getStartWeek();?>";
         </script>
 
+    <link rel="stylesheet" href="<?php echo base_url(); ?>backend/custom/upload-progress.css?v=1">
+        <script src="<?php echo base_url(); ?>backend/custom/upload-progress.js?v=2"></script>
     </head>
     <body class="hold-transition skin-blue fixed sidebar-mini">
          <?php

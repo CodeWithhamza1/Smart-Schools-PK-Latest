@@ -27,6 +27,7 @@ class Schsettings extends Admin_Controller
             return array('status' => false, 'error' => $this->lang->line('something_went_wrong'));
         }
 
+        school_prepare_upload($_FILES[$fieldName], 'content');
         $fileInfo  = pathinfo($_FILES[$fieldName]['name']);
         $extension = strtolower($fileInfo['extension']);
 

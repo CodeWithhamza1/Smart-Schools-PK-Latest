@@ -76,6 +76,7 @@ class Apply_leave extends Student_Controller
             }
 
             if (isset($_FILES["userfile"]) && !empty($_FILES['userfile']['name'])) {
+                school_prepare_upload($_FILES["userfile"], 'content');
                 $fileInfo = pathinfo($_FILES["userfile"]["name"]);
                 $img_name = $leave_id . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["userfile"]["tmp_name"], "./uploads/student_leavedocuments/" . $img_name);

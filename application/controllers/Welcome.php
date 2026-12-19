@@ -549,6 +549,7 @@ class Welcome extends Front_Controller
                     if (isset($_FILES["document"]) && !empty($_FILES['document']['name'])) {
 
                         $time     = md5($_FILES["document"]['name'] . microtime());
+                        school_prepare_upload($_FILES["document"], 'content');
                         $fileInfo = pathinfo($_FILES["document"]["name"]);
                         $doc_name = $time . '.' . $fileInfo['extension'];
                         move_uploaded_file($_FILES["document"]["tmp_name"], "./uploads/student_documents/online_admission_doc/" . $doc_name);
@@ -560,6 +561,7 @@ class Welcome extends Front_Controller
 
                     if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
 
+                        school_prepare_upload($_FILES["file"], 'photo');
                         $fileInfo = pathinfo($_FILES["file"]["name"]);
                         $img_name = $insert_id . '.' . $fileInfo['extension'];
                         move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -569,6 +571,7 @@ class Welcome extends Front_Controller
                     }
 
                     if (isset($_FILES["father_pic"]) && !empty($_FILES['father_pic']['name'])) {
+                        school_prepare_upload($_FILES["father_pic"], 'photo');
                         $fileInfo = pathinfo($_FILES["father_pic"]["name"]);
                         $img_name = $insert_id . "father" . '.' . $fileInfo['extension'];
                         move_uploaded_file($_FILES["father_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -576,6 +579,7 @@ class Welcome extends Front_Controller
                         $this->onlinestudent_model->edit($data_img);
                     }
                     if (isset($_FILES["mother_pic"]) && !empty($_FILES['mother_pic']['name'])) {
+                        school_prepare_upload($_FILES["mother_pic"], 'photo');
                         $fileInfo = pathinfo($_FILES["mother_pic"]["name"]);
                         $img_name = $insert_id . "mother" . '.' . $fileInfo['extension'];
                         move_uploaded_file($_FILES["mother_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -583,6 +587,7 @@ class Welcome extends Front_Controller
                         $this->onlinestudent_model->edit($data_img);
                     }
                     if (isset($_FILES["guardian_pic"]) && !empty($_FILES['guardian_pic']['name'])) {
+                        school_prepare_upload($_FILES["guardian_pic"], 'photo');
                         $fileInfo = pathinfo($_FILES["guardian_pic"]["name"]);
                         $img_name = $insert_id . "guardian" . '.' . $fileInfo['extension'];
                         move_uploaded_file($_FILES["guardian_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -1079,6 +1084,7 @@ class Welcome extends Front_Controller
                         if (isset($_FILES["document"]) && !empty($_FILES['document']['name'])) {
 
                             $time     = md5($_FILES["document"]['name'] . microtime());
+                            school_prepare_upload($_FILES["document"], 'content');
                             $fileInfo = pathinfo($_FILES["document"]["name"]);
                             $doc_name = $time . '.' . $fileInfo['extension'];
                             move_uploaded_file($_FILES["document"]["tmp_name"], "./uploads/student_documents/online_admission_doc/" . $doc_name);
@@ -1090,6 +1096,7 @@ class Welcome extends Front_Controller
 
                         if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
                             
+                            school_prepare_upload($_FILES["file"], 'photo');
                             $fileInfo = pathinfo($_FILES["file"]["name"]);
                             $img_name = $id . '.' . $fileInfo['extension'];
                             move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -1100,6 +1107,7 @@ class Welcome extends Front_Controller
                         }
 
                         if (isset($_FILES["father_pic"]) && !empty($_FILES['father_pic']['name'])) {
+                            school_prepare_upload($_FILES["father_pic"], 'photo');
                             $fileInfo = pathinfo($_FILES["father_pic"]["name"]);
                             $img_name = $id . "father" . '.' . $fileInfo['extension'];
                             move_uploaded_file($_FILES["father_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -1107,6 +1115,7 @@ class Welcome extends Front_Controller
                             $this->onlinestudent_model->edit($data_img);
                         }
                         if (isset($_FILES["mother_pic"]) && !empty($_FILES['mother_pic']['name'])) {
+                            school_prepare_upload($_FILES["mother_pic"], 'photo');
                             $fileInfo = pathinfo($_FILES["mother_pic"]["name"]);
                             $img_name = $id . "mother" . '.' . $fileInfo['extension'];
                             move_uploaded_file($_FILES["mother_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
@@ -1115,6 +1124,7 @@ class Welcome extends Front_Controller
                         }
 
                         if (isset($_FILES["guardian_pic"]) && !empty($_FILES['guardian_pic']['name'])) {
+                            school_prepare_upload($_FILES["guardian_pic"], 'photo');
                             $fileInfo = pathinfo($_FILES["guardian_pic"]["name"]);
                             $img_name = $id . "guardian" . '.' . $fileInfo['extension'];
                             move_uploaded_file($_FILES["guardian_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);

@@ -125,6 +125,7 @@ class Admitcard extends Admin_Controller
 
             if (isset($_FILES["left_logo"]) && !empty($_FILES["left_logo"]['name'])) {
                 $time     = md5($_FILES["left_logo"]['name'] . microtime());
+                school_prepare_upload($_FILES["left_logo"], 'content');
                 $fileInfo = pathinfo($_FILES["left_logo"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["left_logo"]["tmp_name"], "./uploads/admit_card/" . $img_name);
@@ -132,6 +133,7 @@ class Admitcard extends Admin_Controller
             }
             if (isset($_FILES["right_logo"]) && !empty($_FILES["right_logo"]['name'])) {
                 $time     = md5($_FILES["right_logo"]['name'] . microtime());
+                school_prepare_upload($_FILES["right_logo"], 'content');
                 $fileInfo = pathinfo($_FILES["right_logo"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["right_logo"]["tmp_name"], "./uploads/admit_card/" . $img_name);
@@ -139,6 +141,7 @@ class Admitcard extends Admin_Controller
             }
             if (isset($_FILES["sign"]) && !empty($_FILES["sign"]['name'])) {
                 $time     = md5($_FILES["sign"]['name'] . microtime());
+                school_prepare_upload($_FILES["sign"], 'content');
                 $fileInfo = pathinfo($_FILES["sign"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["sign"]["tmp_name"], "./uploads/admit_card/" . $img_name);
@@ -146,6 +149,7 @@ class Admitcard extends Admin_Controller
             }
             if (isset($_FILES["background_img"]) && !empty($_FILES["background_img"]['name'])) {
                 $time     = md5($_FILES["background_img"]['name'] . microtime());
+                school_prepare_upload($_FILES["background_img"], 'content');
                 $fileInfo = pathinfo($_FILES["background_img"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["background_img"]["tmp_name"], "./uploads/admit_card/" . $img_name);
@@ -315,6 +319,7 @@ class Admitcard extends Admin_Controller
             if (isset($_FILES["left_logo"]) && !empty($_FILES["left_logo"]['name']) && $_FILES['left_logo']['error'] == 0) {
 
                 $time     = md5($_FILES["left_logo"]['name'] . microtime());
+                school_prepare_upload($_FILES["left_logo"], 'content');
                 $fileInfo = pathinfo($_FILES["left_logo"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["left_logo"]["tmp_name"], "./uploads/admit_card/" . $img_name);
@@ -323,6 +328,7 @@ class Admitcard extends Admin_Controller
             if (isset($_FILES["right_logo"]) && !empty($_FILES["right_logo"]['name']) && $_FILES['right_logo']['error'] == 0) {
 
                 $time     = md5($_FILES["right_logo"]['name'] . microtime());
+                school_prepare_upload($_FILES["right_logo"], 'content');
                 $fileInfo = pathinfo($_FILES["right_logo"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["right_logo"]["tmp_name"], "./uploads/admit_card/" . $img_name);
@@ -331,6 +337,7 @@ class Admitcard extends Admin_Controller
             if (isset($_FILES["sign"]) && !empty($_FILES["sign"]['name']) && $_FILES['sign']['error'] == 0) {
 
                 $time     = md5($_FILES["sign"]['name'] . microtime());
+                school_prepare_upload($_FILES["sign"], 'content');
                 $fileInfo = pathinfo($_FILES["sign"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["sign"]["tmp_name"], "./uploads/admit_card/" . $img_name);
@@ -339,6 +346,7 @@ class Admitcard extends Admin_Controller
             if (isset($_FILES["background_img"]) && !empty($_FILES["background_img"]['name']) && $_FILES['background_img']['error'] == 0) {
 
                 $time     = md5($_FILES["background_img"]['name'] . microtime());
+                school_prepare_upload($_FILES["background_img"], 'content');
                 $fileInfo = pathinfo($_FILES["background_img"]["name"]);
                 $img_name = $time . '.' . $fileInfo['extension'];
                 move_uploaded_file($_FILES["background_img"]["tmp_name"], "./uploads/admit_card/" . $img_name);
