@@ -76,7 +76,7 @@ class User_model extends CI_Model
         }
     }
 
-    public function read_user_information($users_id)
+    public function read_user_information($users_id, $session_id = null)
     {
         $this->db->select('users.*,students.firstname,students.image,students.middlename,students.lastname,students.guardian_name,classes.id AS `class_id`,classes.class,sections.id AS `section_id`,sections.section');
         $this->db->from('users');
@@ -84,7 +84,7 @@ class User_model extends CI_Model
         $this->db->join('student_session', 'student_session.student_id = students.id');
         $this->db->join('classes', 'student_session.class_id = classes.id');
         $this->db->join('sections', 'sections.id = student_session.section_id');
-        $this->db->where('student_session.session_id', $this->current_session);
+        $this->db->where('student_session.session_id', $session_id === null ? $this->current_session : $session_id);
         $this->db->where('students.is_active', 'yes');
 
         $this->db->where('users.id', $users_id);

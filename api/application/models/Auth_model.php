@@ -30,7 +30,7 @@ class Auth_model extends CI_Model
     public function login($username, $password, $app_key)
     {
 
-        $this->db->select('id, username, password,role,is_active');
+        $this->db->select('id, user_id, username, password,role,is_active');
         $this->db->from('users');
         $this->db->where('username', $username);
         $this->db->where('password', $password);
@@ -45,9 +45,20 @@ class Auth_model extends CI_Model
             if ($q->is_active == "yes") {
                 if ($q->role == "student") {
 
-                    $result = $this->user_model->read_user_information($q->id);
+                    $setting_result = $this->setting_model->get();
+                    // Authentication uses the school's configured session, not a stale
+                    // academic-year selection stored in the browser/Postman session cookie.
+                    $configured_session = isset($setting_result[0]['current_session']['session_id'])
+                        ? $setting_result[0]['current_session']['session_id'] : null;
+                    if (!$configured_session) {
+                        return array('status' => 503, 'error_code' => 'SCHOOL_SESSION_UNAVAILABLE',
+                            'message' => 'The school current academic session is not configured.');
+                    }
+                    $result = $this->user_model->read_user_information($q->id, $configured_session);
+                    if ($result == false) {
+                        return $this->student_login_issue($q->user_id, $configured_session);
+                    }
                     if ($result != false) {
-                        $setting_result = $this->setting_model->get();
 
                         if ($result->role == "student") {
 
@@ -57,12 +68,10 @@ class Auth_model extends CI_Model
                             $this->db->trans_start();
                             $this->db->insert('users_authentication', array('users_id' => $q->id, 'token' => $token, 'expired_at' => $expired_at));
 
-                            $updateData = array(
-                                'app_key' => $app_key,
-                            );
-
-                            $this->db->where('id', $result->user_id);
-                            $this->db->update('students', $updateData);
+                            if ($app_key !== null) {
+                                $this->db->where('id', $result->user_id);
+                                $this->db->update('students', array('app_key' => $app_key));
+                            }
                             $fullname     = getFullName($result->firstname, $result->middlename, $result->lastname, $setting_result[0]['middlename'], $setting_result[0]['lastname']);
                             $session_data = array(
                                 'id'              => $result->id,
@@ -100,6 +109,10 @@ class Auth_model extends CI_Model
 
                     $result         = $this->user_model->checkLoginParent($login_post);
                     $setting_result = $this->setting_model->get();
+                    if (empty($result)) {
+                        return array('status' => 403, 'error_code' => 'PARENT_STUDENT_LINK_MISSING',
+                            'message' => 'This parent account is not linked to a student.');
+                    }
                     if ($result[0]->role == "parent") {
 
                         $last_login = date('Y-m-d H:i:s');
@@ -152,7 +165,7 @@ class Auth_model extends CI_Model
                             );
                             $update_student[] = $stds;
                         }
-                        if (!empty($update_student)) {
+                        if ($app_key !== null && !empty($update_student)) {
                             $this->db->update_batch('students', $update_student, 'id');
                         }
 
@@ -163,9 +176,48 @@ class Auth_model extends CI_Model
                     }
                 }
             } else {
-                return json_output(401, array('status' => 401, 'message' => 'Your account is disabled please contact to administrator'));
+                return array('status' => 401, 'error_code' => 'ACCOUNT_DISABLED',
+                    'message' => 'Your account is disabled. Please contact the school administrator.');
             }
         }
+        return array('status' => 403, 'error_code' => 'ACCOUNT_ROLE_UNSUPPORTED',
+            'message' => 'This endpoint supports student and parent accounts. Staff must use /auth/stafflogin.');
+    }
+
+    /** Called only after successful credential matching; never changes enrollment data. */
+    private function student_login_issue($student_id, $session_id)
+    {
+        $student = $this->db->select('id, is_active')->where('id', $student_id)->get('students')->row();
+        if (!$student) {
+            return array('status' => 403, 'error_code' => 'STUDENT_RECORD_MISSING',
+                'message' => 'This login account is not linked to an existing student record.');
+        }
+        if ($student->is_active !== 'yes') {
+            return array('status' => 403, 'error_code' => 'STUDENT_INACTIVE',
+                'message' => 'The linked student record is inactive. Contact the school administrator.');
+        }
+        $enrollments = $this->db->select('student_session.id, classes.id AS class_id, sections.id AS section_id')
+            ->from('student_session')->join('classes', 'classes.id = student_session.class_id', 'left')
+            ->join('sections', 'sections.id = student_session.section_id', 'left')
+            ->where('student_session.student_id', $student_id)->where('student_session.session_id', $session_id)
+            ->get()->result();
+        if (empty($enrollments)) {
+            return array('status' => 403, 'error_code' => 'CURRENT_SESSION_ENROLLMENT_MISSING',
+                'message' => 'This student has no enrollment in the school current academic session.',
+                'session_id' => (int) $session_id);
+        }
+        foreach ($enrollments as $enrollment) {
+            if (!$enrollment->class_id) {
+                return array('status' => 403, 'error_code' => 'ENROLLMENT_CLASS_MISSING',
+                    'message' => 'The student enrollment points to a missing class. Contact the school administrator.');
+            }
+            if (!$enrollment->section_id) {
+                return array('status' => 403, 'error_code' => 'ENROLLMENT_SECTION_MISSING',
+                    'message' => 'The student enrollment points to a missing section. Contact the school administrator.');
+            }
+        }
+        return array('status' => 403, 'error_code' => 'STUDENT_PROFILE_UNAVAILABLE',
+            'message' => 'Student profile could not be loaded. Ask the administrator to run the student login diagnostic SQL.');
     }
 
     public function getToken($randomIdLength = 10)

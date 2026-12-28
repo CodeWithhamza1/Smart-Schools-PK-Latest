@@ -8,6 +8,10 @@ class Webservice extends CI_Controller
     public function __construct()
     {
         parent::__construct();
+        if (in_array(strtolower($this->router->fetch_method()), array('searchuser', 'addchatuser'), true)) {
+            $this->load->library('mobile_chat_service');
+            return;
+        }
         $this->load->library('mailer');
         $this->load->library(array('customlib', 'enc_lib'));
         $this->load->model(array('auth_model', 'route_model', 'student_model', 'setting_model', 'attendencetype_model', 'studentfeemaster_model', 'feediscount_model', 'teachersubject_model', 'timetable_model', 'user_model', 'examgroup_model', 'webservice_model', 'grade_model', 'librarymember_model', 'bookissue_model', 'homework_model', 'event_model', 'vehroute_model', 'timeline_model', 'module_model', 'paymentsetting_model', 'customfield_model', 'subjecttimetable_model', 'onlineexam_model', 'leave_model', 'chatuser_model', 'conference_model', 'syllabus_model', 'gmeet_model', 'category_model', 'student_edit_field_model', 'filetype_model'));
@@ -2120,99 +2124,15 @@ class Webservice extends CI_Controller
         }
     }
 
+    /** Backward-compatible mobile chat entry points, now using authenticated identities. */
     public function searchuser()
     {
-
-        $method = $this->input->server('REQUEST_METHOD');
-
-        if ($method != 'POST') {
-            json_output(400, array('status' => 400, 'message' => 'Bad request.'));
-        } else {
-            $check_auth_client = $this->auth_model->check_auth_client();
-            if ($check_auth_client == true) {
-                $response = $this->auth_model->auth();
-                if ($response['status'] == 200) {
-                    $data = array();
-
-                    $params     = json_decode(file_get_contents('php://input'), true);
-                    $student_id = $params['student_id'];
-
-                    $keyword = $params['keyword'];
-
-                    $chat_user    = $this->chatuser_model->getMyID($student_id, 'student');
-                    $chat_user_id = 0;
-                    if (!empty($chat_user)) {
-                        $chat_user_id = $chat_user->id;
-                    }
-
-                    $resp['chat_user'] = $this->chatuser_model->searchForUser($keyword, $chat_user_id, 'student', $student_id);
-                    json_output($response['status'], $resp);
-                }
-            }
-        }
+        $this->mobile_chat_service->dispatch('contacts');
     }
 
     public function addChatUser()
     {
-
-        $method = $this->input->server('REQUEST_METHOD');
-
-        if ($method != 'POST') {
-            json_output(400, array('status' => 400, 'message' => 'Bad request.'));
-        } else {
-            $check_auth_client = $this->auth_model->check_auth_client();
-            if ($check_auth_client == true) {
-                $response = $this->auth_model->auth();
-                if ($response['status'] == 200) {
-                    $params      = json_decode(file_get_contents('php://input'), true);
-                    $user_type   = $params['user_type'];
-                    $user_id     = $params['user_id'];
-                    $student_id  = $params['student_id'];
-                    $first_entry = array(
-                        'user_type'  => "student",
-                        'student_id' => $student_id,
-                    );
-                    $insert_data = array('user_type' => strtolower($user_type), 'create_student_id' => null);
-
-                    if ($user_type == "Student") {
-                        $insert_data['student_id'] = $user_id;
-                    } elseif ($user_type == "Staff") {
-                        $insert_data['staff_id'] = $user_id;
-                    }
-                    $insert_message = array(
-                        'message'            => 'you are now connected on chat',
-                        'chat_user_id'       => 0,
-                        'is_first'           => 1,
-                        'chat_connection_id' => 0,
-                    );
-
-                    //===================
-                    $new_user_record = $this->chatuser_model->addNewUserForStudent($first_entry, $insert_data, 'student', $student_id, $insert_message);
-                    $json_record     = json_decode($new_user_record);
-
-                    //==================
-
-                    $new_user           = $this->chatuser_model->getChatUserDetail($json_record->new_user_id);
-                    $chat_user          = $this->chatuser_model->getMyID($student_id, 'student');
-                    $data['chat_user']  = $chat_user;
-                    $chat_connection_id = $json_record->new_user_chat_connection_id;
-                    $chat_to_user       = 0;
-                    $user_last_chat     = $this->chatuser_model->getLastMessages($chat_connection_id);
-
-                    $chat_connection = $this->chatuser_model->getChatConnectionByID($chat_connection_id);
-                    if (!empty($chat_connection)) {
-                        $chat_to_user       = $chat_connection->chat_user_one;
-                        $chat_connection_id = $chat_connection->id;
-                        if ($chat_connection->chat_user_one == $chat_user->id) {
-                            $chat_to_user = $chat_connection->chat_user_two;
-                        }
-                    }
-
-                    $array = array('status' => '1', 'error' => '', 'message' => $this->lang->line('success_message'), 'new_user' => $new_user, 'chat_connection_id' => $json_record->new_user_chat_connection_id, 'chat_records' => $chat_records, 'user_last_chat' => $user_last_chat);
-                    json_output($response['status'], $array);
-                }
-            }
-        }
+        $this->mobile_chat_service->dispatch('start', true);
     }
 
     public function liveclasses()

@@ -118,8 +118,19 @@ students.image as `image` FROM students WHERE students.id=chat_users.student_id)
     }
 
     public function addMessage($insert) {
-        $this->db->insert('chat_messages', $insert);
-        return $this->db->insert_id();
+        // Share the mobile send/read lock so polling never skips an in-flight send.
+        $lock = 'chat_conv_' . substr(hash('sha256', $this->db->database . ':' . (int) $insert['chat_connection_id']), 0, 40);
+        $debug = $this->db->db_debug;
+        $this->db->db_debug = false;
+        try {
+            $query = $this->db->query('SELECT GET_LOCK(?, 2) AS acquired', array($lock));
+            if (!$query || (int) $query->row()->acquired !== 1) return false;
+            if (!$this->db->insert('chat_messages', $insert)) return false;
+            return $this->db->insert_id();
+        } finally {
+            try { $this->db->query('SELECT RELEASE_LOCK(?)', array($lock)); } catch (Throwable $ignored) {}
+            $this->db->db_debug = $debug;
+        }
     }
 
     public function getUpdatedchat($chat_connection_id, $last_chat_id, $chat_user_id) {

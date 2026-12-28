@@ -212,6 +212,11 @@ class Chat extends Admin_Controller {
         );
 
         $last_insert_id = $this->chatuser_model->addMessage($this->security->xss_clean($insert_record));
+        if (!$last_insert_id) {
+            $this->output->set_status_header(503);
+            echo json_encode(array('status' => '0', 'retryable' => true, 'message' => 'Message was not confirmed. Please retry.'));
+            return;
+        }
         $array = array('status' => '1', 'last_insert_id' => $last_insert_id, 'error' => '', 'message' => $this->lang->line('inserted'));
         echo json_encode($array);
     }

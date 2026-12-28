@@ -33,3 +33,4 @@ tools/__pycache__/
 /backend/captcha_images/*
 !/backend/captcha_images/index.html
 /uploads/
+/backup/
